@@ -2285,7 +2285,7 @@ window.LESSONS = [
    "=": "audio/8347b987d02ee978.mp3"
   },
   "poster": "img/1-math-hicheel_14.png",
-  "added": 1796093429
+  "added": 1796093476
  },
  {
   "id": "hicheel_01",
@@ -5319,7 +5319,7 @@ window.LESSONS = [
   "title": "Уншиж сурцгаая!",
   "letters": "аэийымсрхо",
   "new": "о",
-  "youtube_id": "Xrdnf6NV7h0",
+  "youtube_id": "cwzFpuW9uGU",
   "video": "",
   "topic": "",
   "glyph": "",
@@ -5362,7 +5362,7 @@ window.LESSONS = [
    },
    {
     "ch": "о",
-    "a": "audio/ac154e0e9a047cec.mp3",
+    "a": "audio/6e375404f9d8aafd.mp3",
     "example": "ор",
     "emoji": "🛏️",
     "ea": "audio/2d8a3a9c7248466f.mp3",
@@ -5463,23 +5463,6 @@ window.LESSONS = [
     ],
     "explain": "Соруулаар ундаа сорох.",
     "xa": "audio/82e8e9f44795c3e6.mp3"
-   },
-   {
-    "w": "хором",
-    "a": "audio/a48a67b513bf92f5.mp3",
-    "emoji": "🏰",
-    "syl": [
-     {
-      "t": "хо",
-      "a": "audio/2b9086488c5bbdba.mp3"
-     },
-     {
-      "t": "ром",
-      "a": "audio/58ba9526346a9a22.mp3"
-     }
-    ],
-    "explain": "Хором гэдэг нь том, гоё байшин.",
-    "xa": "audio/933dd7f12608a7b8.mp3"
    }
   ],
   "sentences": [
@@ -5504,9 +5487,9 @@ window.LESSONS = [
     ]
    },
    {
-    "s": "Ийм их хором!",
-    "a": "audio/a5eb372f8dc8a2fc.mp3",
-    "emoji": "🏰",
+    "s": "Ийм их ор!",
+    "a": "audio/5d1375c8d195df33.mp3",
+    "emoji": "🛏️",
     "story": true,
     "words": [
      {
@@ -5518,14 +5501,14 @@ window.LESSONS = [
       "a": "audio/9ddfa7ee135296ad.mp3"
      },
      {
-      "t": "хором!",
-      "a": "audio/a48a67b513bf92f5.mp3"
+      "t": "ор!",
+      "a": "audio/2d8a3a9c7248466f.mp3"
      }
     ]
    },
    {
-    "s": "Амар: Сараа, ор!",
-    "a": "audio/f99aed6edefcf1d4.mp3",
+    "s": "Амар: Муур, ир, ир, ир!",
+    "a": "audio/48c2ceeb88cf2162.mp3",
     "emoji": "👦",
     "story": true,
     "words": [
@@ -5534,18 +5517,26 @@ window.LESSONS = [
       "a": "audio/39e0971a44f859ea.mp3"
      },
      {
-      "t": "Сараа,",
-      "a": "audio/3bac710e9df8f4d0.mp3"
+      "t": "🐱,",
+      "a": "audio/e8e72702c6bdded3.mp3"
      },
      {
-      "t": "ор!",
-      "a": "audio/2d8a3a9c7248466f.mp3"
+      "t": "ир,",
+      "a": "audio/92d9ab5c460f655b.mp3"
+     },
+     {
+      "t": "ир,",
+      "a": "audio/92d9ab5c460f655b.mp3"
+     },
+     {
+      "t": "ир!",
+      "a": "audio/92d9ab5c460f655b.mp3"
      }
     ]
    },
    {
-    "s": "Сараа: Эмээ, ирээрэй!",
-    "a": "audio/f4a1b68c90a4ab28.mp3",
+    "s": "Сараа: Нохой, ир, ир!",
+    "a": "audio/a90a72eaf0dd15ac.mp3",
     "emoji": "👧",
     "story": true,
     "words": [
@@ -5554,18 +5545,42 @@ window.LESSONS = [
       "a": "audio/3bac710e9df8f4d0.mp3"
      },
      {
-      "t": "Эмээ,",
-      "a": "audio/75c5050bc06a9df9.mp3"
+      "t": "🐶,",
+      "a": "audio/f7b696dac9959e0a.mp3"
      },
      {
-      "t": "ирээрэй!",
-      "a": "audio/cf087cf259a71dbf.mp3"
+      "t": "ир,",
+      "a": "audio/92d9ab5c460f655b.mp3"
+     },
+     {
+      "t": "ир!",
+      "a": "audio/92d9ab5c460f655b.mp3"
      }
     ]
    },
    {
-    "s": "Эмээ: Ийм их хором!",
-    "a": "audio/f9e5e97d58bde564.mp3",
+    "s": "Эмээ: Муур, нохой!",
+    "a": "audio/cce9812caa00dc88.mp3",
+    "emoji": "👵",
+    "story": true,
+    "words": [
+     {
+      "t": "Эмээ:",
+      "a": "audio/75c5050bc06a9df9.mp3"
+     },
+     {
+      "t": "🐱,",
+      "a": "audio/e8e72702c6bdded3.mp3"
+     },
+     {
+      "t": "🐶!",
+      "a": "audio/f7b696dac9959e0a.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Эмээ: Ийм их ор!",
+    "a": "audio/8a181ac19f6c68c8.mp3",
     "emoji": "👵",
     "story": true,
     "words": [
@@ -5582,32 +5597,8 @@ window.LESSONS = [
       "a": "audio/9ddfa7ee135296ad.mp3"
      },
      {
-      "t": "хором!",
-      "a": "audio/a48a67b513bf92f5.mp3"
-     }
-    ]
-   },
-   {
-    "s": "Эмээ: Сараа, Амар, сүү!",
-    "a": "audio/e3fe35749197b9ec.mp3",
-    "emoji": "🥛",
-    "story": true,
-    "words": [
-     {
-      "t": "Эмээ:",
-      "a": "audio/75c5050bc06a9df9.mp3"
-     },
-     {
-      "t": "Сараа,",
-      "a": "audio/3bac710e9df8f4d0.mp3"
-     },
-     {
-      "t": "Амар,",
-      "a": "audio/39e0971a44f859ea.mp3"
-     },
-     {
-      "t": "🥛!",
-      "a": "audio/7ab1f5246c0d60ab.mp3"
+      "t": "ор!",
+      "a": "audio/2d8a3a9c7248466f.mp3"
      }
     ]
    }
@@ -5648,8 +5639,8 @@ window.LESSONS = [
     ]
    }
   ],
-  "story_title": "Хором",
-  "story_emoji": "🏰",
+  "story_title": "Ор",
+  "story_emoji": "🛏️",
   "game": [
    {
     "w": "ор",
@@ -5670,11 +5661,6 @@ window.LESSONS = [
     "w": "сорох",
     "a": "audio/f7230894619f793d.mp3",
     "emoji": "🧃"
-   },
-   {
-    "w": "хором",
-    "a": "audio/a48a67b513bf92f5.mp3",
-    "emoji": "🏰"
    }
   ],
   "poster": "img/hicheel_12.png",
@@ -6443,6 +6429,6 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_14.png",
-  "added": 1796093466
+  "added": 1796093476
  }
 ];

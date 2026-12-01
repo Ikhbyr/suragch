@@ -25,7 +25,7 @@ SITE = os.path.join(ROOT, "site")
 
 def math_data(cfg, R, N):
     """Математикийн хичээл: тооны карт, бодлого, тоглоомын тохиргоо."""
-    from make_math import NOM, ATTR, ORD, ORDT, expr_sentence, cmp_sign
+    from make_math import NOM, ATTR, GEN, ORD, ORDT, expr_sentence, cmp_sign
     nums, problems, maxn, kinds = [], [], 0, set()
     for sec in cfg["sections"]:
         for it in sec["items"]:
@@ -53,6 +53,18 @@ def math_data(cfg, R, N):
                                      "a": N(f"{M.cap(names[i])} зүүн талаас {ORDT[i + 1]} байна.")})
                     problems.append({"row": row, "ring": i, "t": ["баруун", f"{k - i}-р"], "h": 1, "right": True,
                                      "a": N(f"{M.cap(names[i])} баруун талаас {ORDT[k - i]} байна.")})
+                continue
+            if ty in ("neighbors", "neighbor"):   # хөрш тоо
+                kinds.add("neighbor")
+                n, maxn = it["n"], 10
+                if ty == "neighbors":
+                    nums.append({"n": n, "word": f"{NOM[n - 1]}, {NOM[n]}, {NOM[n + 1]}", "emoji": it["who"][1],
+                                 "sa": N(f"{M.cap(GEN[n])} бага хөрш нь {NOM[n - 1]}."),
+                                 "sa2": N(f"{M.cap(GEN[n])} их хөрш нь {NOM[n + 1]}.")})
+                else:
+                    for h in {"small": [0], "big": [2], "both": [0, 2], "mid": [1]}[it["side"]]:
+                        problems.append({"t": [str(n - 1 + k) for k in range(3)], "h": h, "emoji": "🏠",
+                                         "a": R(M.cap(NOM[n - 1 + h]) + ".")})
                 continue
             if ty in ("line", "online", "jumpto", "jump"):   # тоон хэрчим
                 kinds.add("line")
@@ -92,6 +104,8 @@ def math_data(cfg, R, N):
                                  "a": N(it.get("say") or f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
     if "ordinal" in kinds:
         game = "ordinal"
+    elif "neighbor" in kinds:
+        game = "neighbor"
     elif "line" in kinds:
         game = "line"
     elif {"add", "sub"} <= kinds or ("compare" in kinds and ({"add", "sub"} & kinds)):

@@ -25,6 +25,8 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   online   {n, emoji, name}                үсрэгч хэд дээр байна вэ?
   jumpto   {n, emoji}                      n тоо хэрчим дээр хаана байна вэ?
   jump     {start, steps, emoji, name}     steps удаа үсрээд хэд дээр очих вэ? (− бол зүүн тийш)
+  neighbors {n, who: [3 emoji], say?}      n-ийн бага хөрш, их хөрш (гурван байшин)
+  neighbor  {n, side, who}                 хөршийг олох асуулт. side: "big", "small", "both", "mid" (дундах тоо)
 """
 import math
 import random
@@ -43,6 +45,8 @@ COM = ["тэгтэй", "нэгтэй", "хоёртой", "гуравтай", "д
        "наймтай", "естэй", "аравтай"]
 ACC = ["тэгийг", "нэгийг", "хоёрыг", "гурвыг", "дөрвийг", "тавыг", "зургааг", "долоог", "наймыг",
        "есийг", "арвыг"]
+GEN = ["тэгийн", "нэгийн", "хоёрын", "гурвын", "дөрвийн", "тавын", "зургаагийн", "долоогийн",
+       "наймын", "есийн", "арвын"]
 OPS = {"+": "нэмэх", "−": "хасах", "-": "хасах"}
 # Дэс дугаар: нэгдүгээр... аравдугаар, байрын тийн ялгал (+т)
 ORD = ["", "нэгдүгээр", "хоёрдугаар", "гуравдугаар", "дөрөвдүгээр", "тавдугаар", "зургадугаар",
@@ -54,6 +58,7 @@ SECTION_COLORS = {
     "split": (0, 150, 160), "add": (67, 170, 80), "sub": (33, 140, 230), "quiz": (235, 70, 70),
     "story": (230, 110, 160), "order": (236, 104, 24), "sides": (150, 60, 180), "line": (0, 150, 160),
 }
+HOUSE_COLORS = [(255, 170, 120), (255, 214, 80), (140, 200, 250)]   # бага хөрш, тоо, их хөрш
 C_RING = (255, 214, 80)
 C_GHOST = (205, 210, 222)
 
@@ -1055,13 +1060,97 @@ class MathLesson(M.Lesson):
             self.progress(d, idx, total, ok)
         tl.add(length, draw)
 
+    # -- хөрш тоо -------------------------------------------------------
+    def house(self, fr, d, x, text, emoji, color, s=1.0, ok=False, cy=370):
+        """Дээвэртэй байшин: цонхонд нь амьтан, доор нь тоо."""
+        if s <= 0.05:
+            return
+        w, h = 230 * s, 250 * s
+        top, bot = cy - h / 2, cy + h / 2
+        d.rounded_rectangle([x - w / 2 + 6, top + 8, x + w / 2 + 6, bot + 8], 18, fill=M.C_SHADOW)
+        d.rounded_rectangle([x - w / 2, top, x + w / 2, bot], 18, fill=C_WHITE, outline=color, width=6)
+        d.polygon([(x - w * 0.6, top + 6), (x, top - 105 * s), (x + w * 0.6, top + 6)], fill=color)
+        if emoji:
+            paste_emoji(fr, emoji, x, cy - 60 * s, 105 * s)
+        draw_tile(d, text, x, cy + 58 * s, 120 * s, 105 * s, text_size=76 * s,
+                  fill=(255, 246, 205) if text == "?" else C_OK if ok else C_WHITE,
+                  color=(235, 70, 70) if text == "?" else None)
+
+    def neighbors(self, it):
+        """Тоо, бага хөрш, их хөрш."""
+        tl, n, who = self.tl, it["n"], it["who"]
+        c = self.num(n)
+        s1 = self.say(f"{cap(GEN[n])} бага хөрш нь {NOM[n - 1]}.")
+        s2 = self.say(f"{cap(GEN[n])} их хөрш нь {NOM[n + 1]}.")
+        s3 = self.say(it["say"]) if it.get("say") else None
+        tl.sound(0.1, SFX_POP)
+        tl.sound(0.5, c)
+        t1 = 0.5 + dur(c) + 0.5
+        tl.sound(t1, SFX_POP)
+        tl.sound(t1 + 0.2, s1)
+        t2 = t1 + 0.2 + dur(s1) + 0.5
+        tl.sound(t2, SFX_POP)
+        tl.sound(t2 + 0.2, s2)
+        t = t2 + 0.2 + dur(s2)
+        t_turn = t + 0.1
+        if s3 is not None:
+            tl.sound(t + 0.4, s3)
+            t += 0.4 + dur(s3)
+        length = t + 1.8 + self.extra
+
+        def draw(fr, d, tt):
+            xs = [W / 2 - 310, W / 2, W / 2 + 310]
+            for k, t0 in enumerate((t1, 0.1, t2)):
+                self.house(fr, d, xs[k], str(n - 1 + k), who[k], HOUSE_COLORS[k], pop(tt, t0))
+            for k, t0, name in ((0, t1, "бага хөрш"), (2, t2, "их хөрш")):
+                if tt >= t0 + 0.2:
+                    draw_text_center(d, name, xs[k], 560, 46 * pop(tt, t0 + 0.2), C_INK)
+            draw_your_turn(fr, tt, t_turn, length)
+        tl.add(length, draw)
+
+    def neighbor(self, it, idx, total):
+        """Хөршийг олох асуулт."""
+        tl, n, side, who = self.tl, it["n"], it["side"], it["who"]
+        hide = {"small": [0], "big": [2], "both": [0, 2], "mid": [1]}[side]
+        q = self.say({"small": f"{cap(GEN[n])} бага хөрш аль тоо вэ?", "big": f"{cap(GEN[n])} их хөрш аль тоо вэ?",
+                      "both": f"{cap(GEN[n])} хоёр хөрш аль тоонууд вэ?",
+                      "mid": f"{cap(NOM[n - 1])} ба {GEN[n + 1]} дунд аль тоо байна вэ?"}[side])
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for k in range(3):
+            tl.sound(t0 + k, SFX_TICK)
+        t_rev = t0 + 3
+        a = self.say(f"{cap(NOM[n - 1])} ба {NOM[n + 1]}.") if side == "both" else self.num(n - 1 + hide[0])
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, a)
+        length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            xs = [W / 2 - 310, W / 2, W / 2 + 310]
+            for k in range(3):
+                hid = k in hide
+                s = pop(tt, t_rev, 0.4) if hid and ok else 1
+                shut = hid and not ok
+                self.house(fr, d, xs[k], "?" if shut else str(n - 1 + k), None if shut else who[k],
+                           HOUSE_COLORS[k], (0.6 + 0.4 * s) * pop(tt, 0.1 + 0.15 * k), ok=hid and ok)
+                if hid and ok:
+                    paste_emoji(fr, "⭐", xs[k] + 110, 270, 70 * pop(tt, t_rev))
+                if k != 1 and side != "mid":
+                    draw_text_center(d, "бага хөрш" if k == 0 else "их хөрш", xs[k], 560, 46,
+                                     C_INK if hid else C_GRAY)
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
     # -- угсралт -------------------------------------------------------
     def build(self):
         self.intro()
         for sec in self.cfg["sections"]:
             self.section(sec)
             items = sec["items"]
-            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump")
+            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "neighbor")
                        or (it["type"] in ("add", "sub") and it.get("story"))
                        or (it["type"] == "split" and it.get("quiz"))]
             qi = 0

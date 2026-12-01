@@ -621,7 +621,9 @@ class Lesson:
         vfocus = self.cfg.get("syllable_vowels")   # шинэ эгшиг: мо со ро хо / ом ос ор ох
         if vfocus:
             vow = [v for v in vow if v in vfocus]
-            return [g for g in [[c + v for c in cons] for v in vow] + [[v + c for c in cons] for v in vow] if g]
+            skip = self.cfg.get("syllable_skip", [])   # эвгүй утгатай үе (үх)
+            groups = [[c + v for c in cons] for v in vow] + [[v + c for c in cons] for v in vow]
+            return [g for g in [[x for x in g if x not in skip] for g in groups] if g]
         groups = [[c + v for v in vow] for c in cons]
         groups += [[v + c for v in vow] for c in cons]
         if "й" in self.letters:
@@ -1588,7 +1590,7 @@ def make_music(seconds, bpm=100):
         if (b // 4) % 2 == 1:   # 4 хэмнэл тутамд аялгуу орж ирнэ
             for q, m in enumerate(melodies[b % 4]):
                 add(t0 + q * beat, bell(_midi(m), beat * 1.5, 0.10))
-    out = out[:int(seconds * SR)]
+    out = out[:round(seconds * SR)]
     out /= float(np.max(np.abs(out))) or 1.0
     fade = int(1.5 * SR)
     out[:fade] *= np.linspace(0, 1, fade)

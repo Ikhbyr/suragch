@@ -1,0 +1,88 @@
+{
+ "subject": "math",
+ "type": "math",
+ "grade": 1,
+ "lesson_number": 15,
+ "youtube_id": "KWMbY1tit8Q",
+ "facebook_time": 1796125267,
+ "facebook_id": "1164141606166383",
+ "chimege": {"voice": "FEMALE4v2", "pitch": 1.05, "speed_narration": 1.0, "speed_reading": 0.85},
+ "repeat_extra": 0,
+ "title": "Тоолж сурцгаая!",
+ "topic": "Хөрш тоо",
+ "summary": "Тооны бага хөрш, их хөршийг олж сурна.",
+ "chips": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+ "new_chips": [],
+ "glyph": "4 5 6",
+ "thumb_emoji": "🏠",
+ "intro": "Сайн байна уу, хүүхдүүдээ! Өнөөдөр бид хөрш тоотой танилцана. Тоонууд бас хөрштэй!",
+ "sections": [
+  {
+   "key": "line",
+   "title": "Хөрш тоо",
+   "emoji": "🏠",
+   "say": "Хажуу айлаа хөрш гэдэг. Тоо бүр хөрштэй. Бага хөрш нь нэгээр бага. Их хөрш нь нэгээр их. Хамт харъя.",
+   "items": [
+    {"type": "neighbors", "n": 5, "who": ["🐭", "🐱", "🐶"], "say": "Тавын хоёр хөрш бол дөрөв ба зургаа."},
+    {"type": "neighbors", "n": 2, "who": ["🐥", "🐰", "🦊"]},
+    {"type": "neighbors", "n": 8, "who": ["🐸", "🐻", "🐼"]}
+   ]
+  },
+  {
+   "key": "quiz",
+   "title": "Их хөрш",
+   "emoji": "🐶",
+   "say": "Одоо чи их хөршийг олоорой. Би гурав хүртэл тоолоод хариултыг хэлнэ.",
+   "items": [
+    {"type": "neighbor", "n": 3, "side": "big", "who": ["🐭", "🐱", "🐶"]},
+    {"type": "neighbor", "n": 6, "side": "big", "who": ["🐥", "🐰", "🦊"]},
+    {"type": "neighbor", "n": 9, "side": "big", "who": ["🐸", "🐻", "🐼"]}
+   ]
+  },
+  {
+   "key": "quiz",
+   "title": "Бага хөрш",
+   "emoji": "🐭",
+   "say": "Одоо бага хөршийг олоорой.",
+   "items": [
+    {"type": "neighbor", "n": 4, "side": "small", "who": ["🐭", "🐱", "🐶"]},
+    {"type": "neighbor", "n": 7, "side": "small", "who": ["🐥", "🐰", "🦊"]},
+    {"type": "neighbor", "n": 1, "side": "small", "who": ["🐸", "🐻", "🐼"]}
+   ]
+  },
+  {
+   "key": "seq",
+   "title": "Дунд нь аль тоо вэ?",
+   "emoji": "🤔",
+   "say": "Дундах байшинд аль тоо амьдардаг вэ? Олоорой.",
+   "items": [
+    {"type": "neighbor", "n": 5, "side": "mid", "who": ["🐭", "🐱", "🐶"]},
+    {"type": "neighbor", "n": 8, "side": "mid", "who": ["🐥", "🐰", "🦊"]},
+    {"type": "neighbor", "n": 2, "side": "mid", "who": ["🐸", "🐻", "🐼"]}
+   ]
+  },
+  {
+   "key": "quiz",
+   "title": "Хоёр хөршийг ол",
+   "emoji": "🏠",
+   "say": "Одоо хоёр хөршийг хоёуланг нь олоорой.",
+   "items": [
+    {"type": "neighbor", "n": 3, "side": "both", "who": ["🐸", "🐻", "🐼"]},
+    {"type": "neighbor", "n": 6, "side": "both", "who": ["🐭", "🐱", "🐶"]},
+    {"type": "neighbor", "n": 9, "side": "both", "who": ["🐥", "🐰", "🦊"]}
+   ]
+  },
+  {
+   "key": "seq",
+   "title": "Аль тоо алга вэ?",
+   "emoji": "❓",
+   "say": "Одоо алга болсон тоог олоорой.",
+   "items": [
+    {"type": "missing", "seq": [2, 3, null, 5, 6]},
+    {"type": "missing", "seq": [5, 6, 7, null, 9]}
+   ]
+  }
+ ],
+ "outro_title": "Баярлалаа!",
+ "outro": "Чи өнөөдөр бага хөрш, их хөршийг олж сурлаа! Маш сайн! Дараагийн хичээлээр уулзъя. Баяртай!"
+}

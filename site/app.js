@@ -647,6 +647,7 @@
         steps.push({ before: () => obs[k].classList.add("on"), a: l.num_audio[k + 1] }, { ms: 120 });
       }
       if (c.sa) steps.push({ ms: 200 }, { a: c.sa });
+      if (c.sa2) steps.push({ ms: 200 }, { a: c.sa2 });
       steps.push({ ms: 400, after: () => { b.classList.remove("playing"); obs.forEach((o) => o.classList.remove("on")); } });
       playSeq(steps);
     }));
@@ -698,7 +699,7 @@
     const max = l.game.max;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const TITLE = { count: "Хэд байна?", add: "Нэмж бодоорой", sub: "Хасаж бодоорой", compare: "Тэмдгээ ол",
-                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?" };
+                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
     let round = 0, score = 0, missed = false;
 
     function numOpts(ans, lo, hi) {
@@ -727,6 +728,10 @@
         const t = Array.from({ length: 11 }, (_, i) => String(i));
         const n = rnd(0, 10);
         return { pic: lineHtml(t, n, n, ["🐸", "🐰", "🦘"][rnd(0, 2)]), q: "", ans: String(n), opts: numOpts(n, 0, 10) };
+      }
+      if (kind === "neighbor") {
+        const n = rnd(1, 9), h = rnd(0, 2), a = n - 1 + h;
+        return { pic: objs("🏠", 3), q: tokHtml([n - 1, n, n + 1].map(String), h), ans: String(a), opts: numOpts(a, 0, 10) };
       }
       if (kind === "count") {
         const n = rnd(1, max);

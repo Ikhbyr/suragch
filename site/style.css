@@ -476,3 +476,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .prob-row .objs, .ord-grid .num-objs .objs.row { font-size: 19px; }
   .mgame .pic .objs.row { font-size: 28px; }
 }
+
+/* тоон хэрчим */
+.nline { display: flex; width: 100%; min-width: 0; }
+.nl { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.nl-em { height: 1.5em; font-size: clamp(16px, 4vw, 30px); line-height: 1.5em; }
+.nl-tick { width: 100%; height: 16px; border-bottom: 4px solid #5a6ea0; background: linear-gradient(#5a6ea0, #5a6ea0) center / 4px 100% no-repeat; }
+.nl:first-child .nl-tick { border-image: linear-gradient(90deg, transparent 50%, #5a6ea0 50%) 1; }
+.nl:last-child .nl-tick { border-image: linear-gradient(90deg, #5a6ea0 50%, transparent 50%) 1; }
+.nl-n, .nl .tok { margin-top: 6px; font-weight: 800; font-size: clamp(15px, 3.4vw, 26px); line-height: 1.4; }
+.nl .tok { min-width: 0; width: 1.5em; height: 1.4em; padding: 0; border-radius: 8px; display: grid; place-items: center; }
+.nl-jump { font-size: 22px; letter-spacing: 2px; }
+.prob:has(.nline) { flex-wrap: wrap; }
+.mgame .pic:has(.nline) { width: 100%; }

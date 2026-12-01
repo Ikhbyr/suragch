@@ -660,15 +660,21 @@
     return /^[0-9]+$/.test(tk) ? `<span class="tok">${colorize(tk)}</span>` : `<span class="op">${esc(tk)}</span>`;
   }).join("");
 
+  // тоон хэрчим: at - үсрэгчийн тоо, hidden - "?" болох тоо, jump - хэд үсрэх (− бол зүүн тийш)
+  const lineHtml = (t, hidden, at, em, jump) => `<span class="nline">${t.map((tk, i) =>
+    `<span class="nl"><span class="nl-em">${i === at ? em : ""}</span><span class="nl-tick"></span>` +
+    (i === hidden ? `<span class="tok q">?</span>` : `<span class="nl-n">${colorize(tk)}</span>`) +
+    `</span>`).join("")}</span>` + (jump ? `<span class="nl-jump">${(jump > 0 ? "➡️" : "⬅️").repeat(Math.abs(jump))}</span>` : "");
+
   function probPanel(p, l) {
     p.innerHTML = `<h2>Бодлого бодъё</h2>
       <p class="hint">Хариултаа чангаар хэлээд, <b>?</b> дээр дарж шалгаарай.</p>
       <div class="prob-list">
         ${l.problems.map((q, i) => `
           <button class="tile prob" data-i="${i}" aria-label="Хариуг харах">
-            ${q.emoji ? `<span class="em" aria-hidden="true">${q.emoji}</span>` : ""}
+            ${q.emoji && !q.line ? `<span class="em" aria-hidden="true">${q.emoji}</span>` : ""}
             ${q.row ? `<span class="prob-row"><span class="dir">${q.right ? "⬅️" : "➡️"}</span>${rowHtml(q.row, q.ring)}</span>` : ""}
-            <span class="expr">${tokHtml(q.t, q.h)}</span>
+            ${q.line ? lineHtml(q.t, q.h, q.at, q.emoji, q.jump) : `<span class="expr">${tokHtml(q.t, q.h)}</span>`}
           </button>`).join("")}
       </div>`;
     $$(".prob", p).forEach((row) => row.addEventListener("click", () => {
@@ -692,7 +698,7 @@
     const max = l.game.max;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const TITLE = { count: "Хэд байна?", add: "Нэмж бодоорой", sub: "Хасаж бодоорой", compare: "Тэмдгээ ол",
-                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", ordinal: "Хэд дэх вэ?" };
+                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?" };
     let round = 0, score = 0, missed = false;
 
     function numOpts(ans, lo, hi) {
@@ -716,6 +722,11 @@
         const ans = `${i + 1}-р`;
         return { pic: `<span class="dir">➡️</span>${rowHtml(row, i)}`, q: tokHtml([ans], 0), ans,
                  opts: shuffle([...set].map((v) => `${v}-р`)), audio: l.ord_q_audio, say: l.ord_audio[i + 1] };
+      }
+      if (kind === "line") {
+        const t = Array.from({ length: 11 }, (_, i) => String(i));
+        const n = rnd(0, 10);
+        return { pic: lineHtml(t, n, n, ["🐸", "🐰", "🦘"][rnd(0, 2)]), q: "", ans: String(n), opts: numOpts(n, 0, 10) };
       }
       if (kind === "count") {
         const n = rnd(1, max);

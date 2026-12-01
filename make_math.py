@@ -21,6 +21,10 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   which    {row, target, names?, ask?, answer?}   тэмдэглэсэн зүйл хэд дэх вэ? (target: 0-ээс)
   find     {row, n, from?, ask?, answer?}  n-р зүйлийг олох (from: "right" бол баруунаас)
   sides    {row, target, names}            зүүн, баруун талаас хэд дэх вэ
+  line     {from, to, emoji, say?}         тоон хэрчим дээгүүр үсэрч тоолно
+  online   {n, emoji, name}                үсрэгч хэд дээр байна вэ?
+  jumpto   {n, emoji}                      n тоо хэрчим дээр хаана байна вэ?
+  jump     {start, steps, emoji, name}     steps удаа үсрээд хэд дээр очих вэ? (− бол зүүн тийш)
 """
 import math
 import random
@@ -48,7 +52,7 @@ ORDT = [w + "т" if w else "" for w in ORD]
 SECTION_COLORS = {
     "learn": (255, 138, 60), "count": (67, 170, 80), "seq": (33, 140, 230), "compare": (150, 60, 180),
     "split": (0, 150, 160), "add": (67, 170, 80), "sub": (33, 140, 230), "quiz": (235, 70, 70),
-    "story": (230, 110, 160), "order": (236, 104, 24), "sides": (150, 60, 180),
+    "story": (230, 110, 160), "order": (236, 104, 24), "sides": (150, 60, 180), "line": (0, 150, 160),
 }
 C_RING = (255, 214, 80)
 C_GHOST = (205, 210, 222)
@@ -870,13 +874,194 @@ class MathLesson(M.Lesson):
             draw_your_turn(fr, tt, t_r + 0.2 + dur(s2), length)
         tl.add(length, draw)
 
+    # -- тоон хэрчим ----------------------------------------------------
+    LINE_Y = 430
+
+    def line_x(self, v, mx):
+        return 110 + v * (W - 220) / mx
+
+    def draw_line(self, d, mx, shown, grow=1.0, hl=None, hl_fill=C_HL, q=None):
+        """0-ээс mx хүртэлх хэрчим. shown(v): тоог нь бичих эсэх; q: "?" тавих тоо."""
+        y, x0, x1 = self.LINE_Y, self.line_x(0, mx), self.line_x(mx, mx)
+        xe = x0 + (x1 - x0) * grow
+        d.line([x0, y, xe, y], fill=(90, 110, 160), width=9)
+        for v in range(mx + 1):
+            x = self.line_x(v, mx)
+            if x > xe + 1:
+                break
+            d.line([x, y - 20, x, y + 20], fill=(90, 110, 160), width=7)
+            if q == v:
+                draw_tile(d, "?", x, y + 78, 78, 82, text_size=52, fill=(255, 246, 205), color=(235, 70, 70))
+            elif shown(v):
+                if hl == v:
+                    draw_tile(d, str(v), x, y + 78, 78, 82, text_size=50, fill=hl_fill)
+                else:
+                    draw_word(d, str(v), x, y + 78, 50, ref="0")
+
+    def hop_xy(self, tt, path, times, mx, size):
+        """Үсрэгчийн байрлал: path - очих тоонууд, times - path[1:]-ийн үсрэлт эхлэх мөч."""
+        base = self.LINE_Y - 24 - size / 2
+        i = sum(1 for t0 in times if tt >= t0)
+        if not i:
+            return self.line_x(path[0], mx), base
+        p = clamp((tt - times[i - 1]) / 0.35)
+        a, b = self.line_x(path[i - 1], mx), self.line_x(path[i], mx)
+        return a + (b - a) * ease_in_out(p), base - math.sin(p * math.pi) * 85
+
+    def trail(self, d, tt, path, times, mx):
+        """Үсэрсэн замын нумууд."""
+        for i, t0 in enumerate(times):
+            if tt >= t0 + 0.3:
+                a, b = sorted((self.line_x(path[i], mx), self.line_x(path[i + 1], mx)))
+                d.arc([a, self.LINE_Y - 62, b, self.LINE_Y + 18], 180, 360, fill=(255, 138, 60), width=5)
+
+    def line(self, it):
+        """Тоон хэрчим дээгүүр үсэрч тоолно (буцаж тоолж болно)."""
+        tl, a, b = self.tl, it["from"], it["to"]
+        mx = max(a, b)
+        path = list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
+        fwd, size = a <= b, 105
+        tl.sound(0.1, SFX_WHOOSH)
+        t, starts = 1.3, []
+        for i, v in enumerate(path):
+            c = self.num(v)
+            tl.sound(t, SFX_POP)
+            tl.sound(t + 0.3, c)
+            starts.append(t)
+            t += 0.3 + dur(c) + 0.25
+        t_turn = t
+        s = self.say(it["say"]) if it.get("say") else None
+        if s is not None:
+            tl.sound(t + 0.2, s)
+            t += 0.2 + dur(s)
+        length = t + 1.5 + self.extra
+
+        def draw(fr, d, tt):
+            n_on = sum(1 for x in starts if tt >= x)
+            cur = path[n_on - 1] if n_on else None
+            on = set(path[:n_on])
+            self.draw_line(d, mx, lambda v: v in on or not fwd, ease_out(clamp((tt - 0.1) / 0.9)), hl=cur)
+            if s is not None and tt >= t_turn:
+                pa = ease_out(clamp((tt - t_turn) / 0.7))
+                xa, xb = (W / 2 - 260, W / 2 + 260) if fwd else (W / 2 + 260, W / 2 - 260)
+                xe, sg = xa + (xb - xa) * pa, 1 if fwd else -1
+                d.line([xa, 190, xe, 190], fill=(67, 170, 80), width=12)
+                d.polygon([(xe + 30 * sg, 190), (xe - 8 * sg, 166), (xe - 8 * sg, 214)], fill=(67, 170, 80))
+                draw_text_center(d, "Тоо ихэснэ" if fwd else "Тоо багасна", W / 2, 130, 50 * pop(tt, t_turn), C_INK)
+            x, y = self.hop_xy(tt, path, starts[1:], mx, size)
+            paste_emoji(fr, it.get("emoji", "🐸"), x, y, size * pop(tt, 0.7))
+            draw_your_turn(fr, tt, t_turn, length)
+        tl.add(length, draw)
+
+    def online(self, it, idx, total):
+        """Үсрэгч хэд дээр байна?"""
+        tl, n, mx = self.tl, it["n"], it.get("max", 10)
+        q = self.say(f"{it['name']} хэд дээр байна вэ?")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for k in range(3):
+            tl.sound(t0 + k, SFX_TICK)
+        t_rev = t0 + 3
+        a = self.num(n)
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, a)
+        length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            self.draw_line(d, mx, lambda v: True, hl=n if ok else None, hl_fill=C_OK, q=None if ok else n)
+            x, y = self.hop_xy(tt, [n], [], mx, 105)
+            paste_emoji(fr, it["emoji"], x, y - (6 * abs(math.sin(tt * 4)) if not ok else 0), 105 * pop(tt, 0.1))
+            if ok:
+                paste_emoji(fr, "⭐", x + 62, y - 62, 70 * pop(tt, t_rev))
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
+    def jumpto(self, it, idx, total):
+        """Тоо хаана байна? 0-ээс үсэрч олно."""
+        tl, n, mx = self.tl, it["n"], it.get("max", 10)
+        q = self.say(f"{cap(NOM[n])} хаана байна вэ? Хуруугаараа заагаарай.")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for k in range(3):
+            tl.sound(t0 + k, SFX_TICK)
+        path, hops, t = list(range(n + 1)), [], t0 + 3
+        for _ in range(n):
+            tl.sound(t, SFX_POP)
+            hops.append(t)
+            t += 0.45
+        t_rev = t + 0.05
+        a = self.num(n)
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, a)
+        length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            done = sum(1 for h in hops if tt >= h + 0.3)
+            self.draw_line(d, mx, lambda v: v == 0 or v == mx or v <= done, hl=n if ok else None, hl_fill=C_OK)
+            self.trail(d, tt, path, hops, mx)
+            draw_tile(d, str(n), W / 2, 175, 130, 130, scale=pop(tt, 0.2), text_size=90, fill=C_HL)
+            x, y = self.hop_xy(tt, path, hops, mx, 100)
+            paste_emoji(fr, it["emoji"], x, y, 100 * pop(tt, 0.1))
+            if ok:
+                paste_emoji(fr, "⭐", x + 60, y - 60, 70 * pop(tt, t_rev))
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
+    def jump(self, it, idx, total):
+        """Эхний тооноос хэд үсрээд хаана очих вэ? steps: + баруун, − зүүн."""
+        tl, st, k, mx = self.tl, it["start"], it["steps"], it.get("max", 10)
+        end, sg = st + k, 1 if k > 0 else -1
+        q = self.say(f"{it['name']} {NOM[st]} дээр байна. {'Баруун' if k > 0 else 'Зүүн'} тийш "
+                     f"{ATTR[abs(k)]} удаа үсэрнэ. Хэд дээр очих вэ?")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for j in range(3):
+            tl.sound(t0 + j, SFX_TICK)
+        path, hops, t = list(range(st, end + sg, sg)), [], t0 + 3
+        for _ in range(abs(k)):
+            tl.sound(t, SFX_POP)
+            hops.append(t)
+            t += 0.6
+        t_rev = t + 0.05
+        a = self.num(end)
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, a)
+        length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            self.draw_line(d, mx, lambda v: True, hl=end if ok else st if tt < t0 + 3 else None,
+                           hl_fill=C_OK if ok else C_HL)
+            self.trail(d, tt, path, hops, mx)
+            for j in range(abs(k)):   # хэдэн удаа, аль зүг рүү: сум тус бүр нэг үсрэлт
+                xc, sc = W / 2 + (j - (abs(k) - 1) / 2) * 92, pop(tt, 0.6 + j * 0.2)
+                if sc > 0.05:
+                    col = (67, 170, 80) if j < sum(1 for h in hops if tt >= h) else (255, 138, 60)
+                    d.line([xc - 28 * sg * sc, 140, xc + 10 * sg * sc, 140], fill=col, width=12)
+                    d.polygon([(xc + 34 * sg * sc, 140), (xc + 4 * sg * sc, 140 - 22 * sc),
+                               (xc + 4 * sg * sc, 140 + 22 * sc)], fill=col)
+            x, y = self.hop_xy(tt, path, hops, mx, 100)
+            paste_emoji(fr, it["emoji"], x, y, 100 * pop(tt, 0.1))
+            if ok:
+                paste_emoji(fr, "⭐", x + 60, y - 60, 70 * pop(tt, t_rev))
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
     # -- угсралт -------------------------------------------------------
     def build(self):
         self.intro()
         for sec in self.cfg["sections"]:
             self.section(sec)
             items = sec["items"]
-            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find")
+            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump")
                        or (it["type"] in ("add", "sub") and it.get("story"))
                        or (it["type"] == "split" and it.get("quiz"))]
             qi = 0

@@ -54,6 +54,20 @@ def math_data(cfg, R, N):
                     problems.append({"row": row, "ring": i, "t": ["баруун", f"{k - i}-р"], "h": 1, "right": True,
                                      "a": N(f"{M.cap(names[i])} баруун талаас {ORDT[k - i]} байна.")})
                 continue
+            if ty in ("line", "online", "jumpto", "jump"):   # тоон хэрчим
+                kinds.add("line")
+                maxn = 10
+                if ty == "line" and not nums:
+                    nums += [{"n": n, "word": NOM[n], "emoji": it.get("emoji", "🐸") if n else "", "sa": ""} for n in range(11)]
+                elif ty in ("online", "jumpto"):
+                    n = it["n"]
+                    problems.append({"line": True, "at": n if ty == "online" else None, "t": [str(v) for v in range(11)],
+                                     "h": n, "emoji": it["emoji"] if ty == "online" else "", "a": R(M.cap(NOM[n]) + ".")})
+                elif ty == "jump":
+                    st, k = it["start"], it["steps"]
+                    problems.append({"line": True, "at": st, "t": [str(v) for v in range(11)], "h": st + k,
+                                     "jump": k, "emoji": it["emoji"], "a": R(M.cap(NOM[st + k]) + ".")})
+                continue
             kinds.add(ty if ty != "expr" else ("compare" if it["op"] in "<>=" else "sub" if it["op"] != "+" else "add"))
             for k in ("n", "a", "b", "to", "from"):
                 if isinstance(it.get(k), int):
@@ -78,6 +92,8 @@ def math_data(cfg, R, N):
                                  "a": N(it.get("say") or f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
     if "ordinal" in kinds:
         game = "ordinal"
+    elif "line" in kinds:
+        game = "line"
     elif {"add", "sub"} <= kinds or ("compare" in kinds and ({"add", "sub"} & kinds)):
         game = "mix"
     elif "add" in kinds:

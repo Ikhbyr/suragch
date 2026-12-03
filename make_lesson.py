@@ -106,8 +106,11 @@ def drum_loop(bars, amp=0.24):
 
 
 def is_open(syl):
-    """Задгай үе: эгшгээр төгссөн."""
-    return syl[-1].lower() in VOWELS
+    """Задгай үе: эгшгээр төгссөн. Хос эгшиг (ой, уй, үй, ай...) мөн эгшиг тул задгай."""
+    s = syl.lower()
+    if s[-1] in SEMIVOWELS and len(s) > 1 and s[-2] in VOWELS:
+        return True
+    return s[-1] in VOWELS
 
 
 def spans(word, tok):

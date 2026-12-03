@@ -8133,6 +8133,466 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_17.png",
-  "added": 1796274004
+  "added": 1796274027
+ },
+ {
+  "id": "hicheel_18",
+  "subject": "mongol",
+  "type": "reading",
+  "grade": 1,
+  "number": 18,
+  "title": "Уншиж сурцгаая!",
+  "letters": "аэийымсрхоуөүв",
+  "new": "в",
+  "youtube_id": "UnCPldUQQMg",
+  "video": "",
+  "topic": "",
+  "glyph": "",
+  "letter_cards": [
+   {
+    "ch": "а",
+    "a": "audio/f13d5c82a872b135.mp3"
+   },
+   {
+    "ch": "э",
+    "a": "audio/edde55db571d52c4.mp3"
+   },
+   {
+    "ch": "и",
+    "a": "audio/8cc7099d94e374f5.mp3"
+   },
+   {
+    "ch": "й",
+    "a": "audio/4205a9cab226b607.mp3"
+   },
+   {
+    "ch": "ы",
+    "a": "audio/80ac3b5601d000c4.mp3"
+   },
+   {
+    "ch": "м",
+    "a": "audio/1f359312b8b20b1b.mp3"
+   },
+   {
+    "ch": "с",
+    "a": "audio/1fa289254a71a306.mp3"
+   },
+   {
+    "ch": "р",
+    "a": "audio/8b2046343c376507.mp3"
+   },
+   {
+    "ch": "х",
+    "a": "audio/e0be8c3a8966e8e8.mp3"
+   },
+   {
+    "ch": "о",
+    "a": "audio/26ee215b74536484.mp3"
+   },
+   {
+    "ch": "у",
+    "a": "audio/603f3277b0660ab1.mp3"
+   },
+   {
+    "ch": "ө",
+    "a": "audio/24d2473a391aa7a1.mp3"
+   },
+   {
+    "ch": "ү",
+    "a": "audio/3fed209253a2315a.mp3"
+   },
+   {
+    "ch": "в",
+    "a": "audio/bd23f57b19854efb.mp3",
+    "example": "өвөө",
+    "emoji": "👴",
+    "ea": "audio/98f3025876aacf36.mp3",
+    "listen": false
+   }
+  ],
+  "syllables": [
+   [
+    {
+     "t": "ва",
+     "a": "audio/5b6f2a0da07eedaa.mp3"
+    },
+    {
+     "t": "вэ",
+     "a": "audio/662a56cb0d54687b.mp3"
+    },
+    {
+     "t": "ви",
+     "a": "audio/73a088899573ed17.mp3"
+    },
+    {
+     "t": "во",
+     "a": "audio/52f30b65c3e95343.mp3"
+    },
+    {
+     "t": "ву",
+     "a": "audio/56a051f3f328e42d.mp3"
+    },
+    {
+     "t": "вө",
+     "a": "audio/ce3cc795057c9bc2.mp3"
+    },
+    {
+     "t": "вү",
+     "a": "audio/6dd30b0ffb1c68a7.mp3"
+    }
+   ],
+   [
+    {
+     "t": "ав",
+     "a": "audio/3edddaf4f8bf16fd.mp3"
+    },
+    {
+     "t": "эв",
+     "a": "audio/218e7a487bbe9546.mp3"
+    },
+    {
+     "t": "ов",
+     "a": "audio/0728ab782020d6dc.mp3"
+    },
+    {
+     "t": "ув",
+     "a": "audio/379e5ea9904d5e84.mp3"
+    },
+    {
+     "t": "өв",
+     "a": "audio/7673296c538fe0de.mp3"
+    },
+    {
+     "t": "үв",
+     "a": "audio/e1df6b9259266f03.mp3"
+    }
+   ]
+  ],
+  "words": [
+   {
+    "w": "өвөө",
+    "a": "audio/98f3025876aacf36.mp3",
+    "emoji": "👴",
+    "syl": [
+     {
+      "t": "ө",
+      "a": "audio/62d540446fef380e.mp3"
+     },
+     {
+      "t": "вөө",
+      "a": "audio/c598469ef12947de.mp3"
+     }
+    ],
+    "explain": "Аавын аавыг өвөө гэдэг.",
+    "xa": "audio/66641c48e1e286dd.mp3"
+   },
+   {
+    "w": "ваар",
+    "a": "audio/5624885efecc2f1b.mp3",
+    "emoji": "🏺",
+    "syl": [
+     {
+      "t": "ваар"
+     }
+    ],
+    "explain": "Ваарт цэцэг хийдэг.",
+    "xa": "audio/56497813cf235833.mp3"
+   },
+   {
+    "w": "өвс",
+    "a": "audio/f199f0a31d5ad381.mp3",
+    "emoji": "🌿",
+    "syl": [
+     {
+      "t": "өвс"
+     }
+    ],
+    "explain": "Үхэр өвс иддэг.",
+    "xa": "audio/671507de9de24c75.mp3"
+   },
+   {
+    "w": "хавар",
+    "a": "audio/1ed8d7a63ea7f599.mp3",
+    "emoji": "🌸",
+    "syl": [
+     {
+      "t": "ха",
+      "a": "audio/da249a898bed6ad5.mp3"
+     },
+     {
+      "t": "вар",
+      "a": "audio/f684c82ec3e712cc.mp3"
+     }
+    ],
+    "explain": "Хавар цэцэг ургадаг.",
+    "xa": "audio/c0bc30f2ebecb2ae.mp3"
+   },
+   {
+    "w": "ирвэс",
+    "a": "audio/e73b038046a7c35a.mp3",
+    "emoji": "🐆",
+    "syl": [
+     {
+      "t": "ир",
+      "a": "audio/92d9ab5c460f655b.mp3"
+     },
+     {
+      "t": "вэс",
+      "a": "audio/05f525f3ea5360c4.mp3"
+     }
+    ],
+    "explain": "Ирвэс уулд амьдардаг.",
+    "xa": "audio/3a539081df1488c8.mp3"
+   },
+   {
+    "w": "эвэр",
+    "a": "audio/50897a22ef695e35.mp3",
+    "emoji": "🦌",
+    "syl": [
+     {
+      "t": "э",
+      "a": "audio/3292c8498b48d9c9.mp3"
+     },
+     {
+      "t": "вэр",
+      "a": "audio/4053c09cbdddca83.mp3"
+     }
+    ],
+    "explain": "Бугын толгой дээр эвэр ургадаг.",
+    "xa": "audio/7ae5a8e5a34e6ffa.mp3"
+   }
+  ],
+  "sentences": [
+   {
+    "s": "Өвөө: Сараа, Амар, ховор ваар!",
+    "a": "audio/b6854cfdb05389b4.mp3",
+    "emoji": "👴",
+    "story": true,
+    "words": [
+     {
+      "t": "Өвөө:",
+      "a": "audio/98f3025876aacf36.mp3"
+     },
+     {
+      "t": "Сараа,",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Амар,",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "ховор",
+      "a": "audio/73fce864a8619be2.mp3"
+     },
+     {
+      "t": "ваар!",
+      "a": "audio/5624885efecc2f1b.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Сараа: Хөөх! Ийм ховор ваар!",
+    "a": "audio/a31ca592389ef9d4.mp3",
+    "emoji": "👧",
+    "story": true,
+    "words": [
+     {
+      "t": "Сараа:",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Хөөх!",
+      "a": "audio/02763655236a1ff0.mp3"
+     },
+     {
+      "t": "Ийм",
+      "a": "audio/2426b21c9d753dae.mp3"
+     },
+     {
+      "t": "ховор",
+      "a": "audio/73fce864a8619be2.mp3"
+     },
+     {
+      "t": "ваар!",
+      "a": "audio/5624885efecc2f1b.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Өвөө цэцэг авав.",
+    "a": "audio/87850c241314aef4.mp3",
+    "emoji": "👴",
+    "story": true,
+    "words": [
+     {
+      "t": "Өвөө",
+      "a": "audio/98f3025876aacf36.mp3"
+     },
+     {
+      "t": "🌷",
+      "a": "audio/375ff3e1c2063d1d.mp3"
+     },
+     {
+      "t": "авав.",
+      "a": "audio/acf2baf57d75cda2.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Амар: Өвөө, муур!",
+    "a": "audio/997145b397a28bb1.mp3",
+    "emoji": "👦",
+    "story": true,
+    "words": [
+     {
+      "t": "Амар:",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "Өвөө,",
+      "a": "audio/98f3025876aacf36.mp3"
+     },
+     {
+      "t": "муур!",
+      "a": "audio/e8e72702c6bdded3.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Муур үсрэв!",
+    "a": "audio/cbca903c3f10dcc2.mp3",
+    "emoji": "🐱",
+    "story": true,
+    "words": [
+     {
+      "t": "Муур",
+      "a": "audio/e8e72702c6bdded3.mp3"
+     },
+     {
+      "t": "үсрэв!",
+      "a": "audio/4d4133528e4b6e41.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Сараа ваар авав.",
+    "a": "audio/cf9783b67602fcfb.mp3",
+    "emoji": "👧",
+    "story": true,
+    "words": [
+     {
+      "t": "Сараа",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "ваар",
+      "a": "audio/5624885efecc2f1b.mp3"
+     },
+     {
+      "t": "авав.",
+      "a": "audio/acf2baf57d75cda2.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Өвөө: Хөөх, Сараа! Ховор ваар!",
+    "a": "audio/593c02e46770a420.mp3",
+    "emoji": "👴",
+    "story": true,
+    "words": [
+     {
+      "t": "Өвөө:",
+      "a": "audio/98f3025876aacf36.mp3"
+     },
+     {
+      "t": "Хөөх,",
+      "a": "audio/02763655236a1ff0.mp3"
+     },
+     {
+      "t": "Сараа!",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Ховор",
+      "a": "audio/73fce864a8619be2.mp3"
+     },
+     {
+      "t": "ваар!",
+      "a": "audio/5624885efecc2f1b.mp3"
+     }
+    ]
+   }
+  ],
+  "listen": [
+   {
+    "w": "шувуу",
+    "a": "audio/205490a0138c3f9e.mp3",
+    "emoji": "🐦",
+    "hl": [
+     2
+    ]
+   },
+   {
+    "w": "дэвтэр",
+    "a": "audio/f944c8296627c701.mp3",
+    "emoji": "📓",
+    "hl": [
+     2
+    ]
+   },
+   {
+    "w": "хувцас",
+    "a": "audio/61eff7bf5cad06d1.mp3",
+    "emoji": "👕",
+    "hl": [
+     2
+    ]
+   },
+   {
+    "w": "вагон",
+    "a": "audio/2cbf241631bd6248.mp3",
+    "emoji": "🚃",
+    "hl": [
+     0
+    ]
+   }
+  ],
+  "story_title": "Ховор ваар",
+  "story_emoji": "🏺",
+  "game": [
+   {
+    "w": "өвөө",
+    "a": "audio/98f3025876aacf36.mp3",
+    "emoji": "👴"
+   },
+   {
+    "w": "ваар",
+    "a": "audio/5624885efecc2f1b.mp3",
+    "emoji": "🏺"
+   },
+   {
+    "w": "өвс",
+    "a": "audio/f199f0a31d5ad381.mp3",
+    "emoji": "🌿"
+   },
+   {
+    "w": "хавар",
+    "a": "audio/1ed8d7a63ea7f599.mp3",
+    "emoji": "🌸"
+   },
+   {
+    "w": "ирвэс",
+    "a": "audio/e73b038046a7c35a.mp3",
+    "emoji": "🐆"
+   },
+   {
+    "w": "эвэр",
+    "a": "audio/50897a22ef695e35.mp3",
+    "emoji": "🦌"
+   }
+  ],
+  "poster": "img/hicheel_18.png",
+  "added": 1796283728
  }
 ];

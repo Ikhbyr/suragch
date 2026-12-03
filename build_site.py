@@ -80,6 +80,16 @@ def math_data(cfg, R, N):
                     problems.append({"line": True, "at": st, "t": [str(v) for v in range(11)], "h": st + k,
                                      "jump": k, "emoji": it["emoji"], "a": R(M.cap(NOM[st + k]) + ".")})
                 continue
+            if ty in ("bond", "bondq"):   # тооны бүтэц: тооны байшин
+                kinds.add("bond")
+                n = it["n"]
+                maxn = max(maxn, n)
+                pairs = [(a, n - a) for a in range(1, n)] if ty == "bond" else [(it["a"], n - it["a"])]
+                for a, b in pairs:
+                    problems.append({"t": [str(n), "→", str(a), "ба", str(b)],
+                                     "h": 2 if ty == "bondq" and it.get("hide") == "a" else 4,
+                                     "emoji": it.get("emoji", ""), "a": N(f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
+                continue
             kinds.add(ty if ty != "expr" else ("compare" if it["op"] in "<>=" else "sub" if it["op"] != "+" else "add"))
             for k in ("n", "a", "b", "to", "from"):
                 if isinstance(it.get(k), int):
@@ -106,6 +116,8 @@ def math_data(cfg, R, N):
         game = "ordinal"
     elif "neighbor" in kinds:
         game = "neighbor"
+    elif "bond" in kinds:
+        game = "split"
     elif "line" in kinds:
         game = "line"
     elif {"add", "sub"} <= kinds or ("compare" in kinds and ({"add", "sub"} & kinds)):
@@ -178,17 +190,23 @@ def build_lesson(path):
         "sentences": [],
         "listen": [],
     }
-    for ch in letters:
+    for ch in cfg.get("letter_list") or letters:
         i = info.get(ch, {})
         card = {"ch": ch, "a": N(i.get("say", f"{ch.upper()} үсэг."))}
+        if i.get("tile"):
+            card["tile"] = i["tile"]
         if i.get("example"):
             card.update(example=i["example"], emoji=i.get("emoji", ""), ea=R(M.cap(i["example"]) + "."),
                         listen=bool(i.get("listen")))
+            if len(ch) > 1:   # аа, оо: жишээ үгэнд тодруулах байрлал
+                card["ehl"] = [k for a, b in M.spans(i["example"].lower(), ch) for k in range(a, b)]
         data["letter_cards"].append(card)
-    new = cfg.get("new_letters", "")
-    for w in cfg.get("listen_words", []):   # сонсоод олох үгс: шинэ үсгийг тодруулна
-        data["listen"].append({"w": w["w"], "a": R(M.cap(w["w"]) + "."), "emoji": w.get("emoji", ""),
-                               "hl": [i for i, c in enumerate(w["w"]) if c.lower() in new]})
+    toks = M.listen_tokens(cfg)
+    if cfg.get("listen_hint"):
+        data["listen_hint"] = cfg["listen_hint"]
+    for w in cfg.get("listen_words", []):   # сонсоод олох үгс: шинэ үсэг (эсвэл аа, оо)-г тодруулна
+        hl = sorted({k for tk in toks for a, b in M.spans(w["w"].lower(), tk) for k in range(a, b)})
+        data["listen"].append({"w": w["w"], "a": R(M.cap(w["w"]) + "."), "emoji": w.get("emoji", ""), "hl": hl})
     for w in cfg.get("words", []):
         syl = w.get("syl") or [w["w"]]
         item = {"w": w["w"], "a": R(M.cap(w["w"]) + "."), "emoji": w.get("emoji", ""),

@@ -247,14 +247,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile.done { background: var(--leaf-soft); border-color: #9ad3a6; }
 
 .letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
-.letter-card { display: grid; gap: 10px; }
+.letter-card { display: grid; gap: 10px; min-width: 0; }
 .letter-card .big { font-size: 96px; line-height: 1; padding: 22px 0 26px; position: relative; }
 .letter-card .big .badge {
   position: absolute; top: -12px; right: -10px;
   background: #ff5a5a; color: #fff; font-size: 15px; padding: 5px 12px; border-radius: 999px;
   transform: rotate(6deg);
 }
-.letter-card .ex { font-size: 34px; padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.letter-card .ex { font-size: 34px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; min-width: 0; }
 .letter-card .ex .em { font-size: 36px; }
 .hl-letter { background: var(--sun); border-radius: 8px; padding: 0 2px; }
 .dim { color: #c4c6d2; }
@@ -421,9 +421,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .tab { padding: 8px 12px 10px; font-size: 16px; }
   .tab .lbl { display: none; }
   .tab[aria-selected="true"] .lbl { display: inline; }
-  .letter-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .letter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .letter-card .big { font-size: 68px; }
-  .letter-card .ex { font-size: 26px; }
+  .letter-card .ex { font-size: 24px; }
+  .letter-card .ex .em { font-size: 28px; }
   .syl { font-size: 36px; min-width: 88px; }
   .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lcard { min-height: 150px; padding-top: 32px; }
@@ -446,7 +447,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .expr { font-size: 38px; }
   .expr.big { font-size: 48px; }
   .mgame .pic .objs { font-size: 34px; max-width: 220px; }
-  .word-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .listen-card .word { font-size: 34px; }
   .word { font-size: 40px; }
   .word-card .em { font-size: 46px; min-height: 52px; }
   .sw { font-size: 40px; }

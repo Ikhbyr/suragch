@@ -110,6 +110,20 @@ def is_open(syl):
     return syl[-1].lower() in VOWELS
 
 
+def spans(word, tok):
+    """word дотор tok хаана хаана байгаа вэ: [(эхлэл, төгсгөл)]. Давхцахгүй."""
+    out, i = [], word.find(tok) if tok else -1
+    while i >= 0:
+        out.append((i, i + len(tok)))
+        i = word.find(tok, i + len(tok))
+    return out
+
+
+def listen_tokens(cfg):
+    """Сонсоод олох хэсэгт тодруулах үсэг/хослол: "listen_tokens" эсвэл шинэ үсгүүд."""
+    return cfg.get("listen_tokens") or list(cfg.get("new_letters", "").lower())
+
+
 def reviews(cfg):
     """Өмнө үзсэн бүх үсгийг видеоны эхэнд давтах эсэх (хуучин хичээлүүд: тийм, шинэ: settings.json-оор үгүй)."""
     return cfg.get("review_letters", True)
@@ -587,7 +601,8 @@ class Lesson:
         length = t + 1.6 + self.extra
         t_turn = t + 0.1
         cx = 400 if ex else W / 2
-        hl = [(i, i + 1) for i, c in enumerate(ex or "") if c == ch]
+        hl = spans(ex or "", ch)
+        tile = info.get("tile") or ch.upper() + ch
         ex_colors = ([letter_color(c) if c.lower() in self.letters else C_DIM for c in ex]
                      if ex and info.get("listen") else None)
 
@@ -595,7 +610,7 @@ class Lesson:
             s = pop(tt, 0.05, 0.5)
             if t_say <= tt <= t_say + dur(say):
                 s *= 1 + 0.035 * math.sin(2 * math.pi * 2.2 * (tt - t_say))
-            draw_tile(d, ch.upper() + ch, cx, 395, 330, 300, scale=s, text_size=190)
+            draw_tile(d, tile, cx, 395, 330, 300, scale=s, text_size=190)
             if is_new:
                 sb = pop(tt, 0.35)
                 if sb > 0:
@@ -613,6 +628,8 @@ class Lesson:
         tl.add(length, draw)
 
     def syllable_groups(self):
+        if self.cfg.get("syllable_list"):   # гараар өгсөн бүлгүүд (урт эгшиг: маа мээ моо)
+            return self.cfg["syllable_list"]
         vow = [c for c in self.letters if c in VOWELS]
         cons = [c for c in self.letters if c not in VOWELS and c not in SEMIVOWELS]
         focus = self.cfg.get("syllable_consonants")
@@ -644,14 +661,16 @@ class Lesson:
             if t < t_join:
                 p = ease_in_out(t / t_join)
                 off = 100 + 240 * (1 - p)
-                draw_tile(d, syl[0], W / 2 - off, cy, 190, 220, text_size=150)
-                draw_tile(d, syl[1], W / 2 + off, cy, 190, 220, text_size=150)
+                rest = syl[1:]
+                rw = 190 if len(rest) == 1 else 300
+                draw_tile(d, syl[0], W / 2 - off - (rw - 190) / 2, cy, 190, 220, text_size=150)
+                draw_tile(d, rest, W / 2 + off + (rw - 190) / 2, cy, rw, 220, text_size=150)
                 draw_text_center(d, "+", W / 2, cy, 90 * (1 - p), C_INK)
             else:
                 k = t - t_join
                 s = 1 + 0.10 * math.sin(min(1.0, k / 0.35) * math.pi)
                 speaking = t_say <= t <= t_end + 0.2
-                draw_tile(d, syl, W / 2, cy, 400, 220, scale=s, text_size=150,
+                draw_tile(d, syl, W / 2, cy, max(400, word_width(syl, 150) + 110), 220, scale=s, text_size=150,
                           fill=(255, 246, 200) if speaking else C_WHITE, arcs=[(0, len(syl))])
             # бүлгийн мөр
             gc = min(140, (W - 300) / len(group) - 22)   # олон эгшигтэй бол багтаана
@@ -762,8 +781,11 @@ class Lesson:
         """Сонсоод ол: үгийг уншаад, шинэ үсгийг нь нэг нэгээр тодруулна. Бусад үсэг саарал."""
         tl = self.tl
         word, emoji = w["w"], w.get("emoji")
-        target = set(self.new.lower())
-        idx = [i for i, c in enumerate(word) if c.lower() in target]
+        toks = listen_tokens(self.cfg)
+        found = [sp for tk in toks for sp in spans(word.lower(), tk)]
+        found.sort()
+        idx = [a for a, _ in found]
+        ends = {a: b for a, b in found}
         tl.sound(0.05, SFX_POP)
         aw = self.read(cap(word) + ".")
         t_word = 0.6
@@ -771,7 +793,7 @@ class Lesson:
         t = t_word + dur(aw) + 0.5
         steps = []
         for i in idx:
-            a = self.read(cap(word[i].lower()) + ".")
+            a = self.read(cap(word[i:ends[i]].lower()) + ".")
             tl.sound(t, SFX_POP)
             tl.sound(t + 0.1, a)
             steps.append(t)
@@ -792,8 +814,8 @@ class Lesson:
 
         def draw(fr, d, tt):
             s = pop(tt, 0.05, 0.5)
-            lit = {i for k, i in enumerate(idx) if tt >= steps[k]}
-            cur = [(i, i + 1) for k, i in enumerate(idx) if steps[k] <= tt < steps[k] + 0.7]
+            lit = {j for k, i in enumerate(idx) if tt >= steps[k] for j in range(i, ends[i])}
+            cur = [(i, ends[i]) for k, i in enumerate(idx) if steps[k] <= tt < steps[k] + 0.7]
             again = t_again <= tt < t_again + dur(aw) + 0.2
             colors = [letter_color(c) if i in lit else C_DIM for i, c in enumerate(word)]
             draw_word(d, word, W / 2, cy, size * s, hl=cur or ([(0, len(word))] if again else []),
@@ -1392,7 +1414,7 @@ class Lesson:
     def build(self):
         cfg = self.cfg
         self.intro()
-        shown = self.letters if reviews(cfg) else [c for c in self.letters if c in self.new]
+        shown = cfg.get("letter_list") or (self.letters if reviews(cfg) else [c for c in self.letters if c in self.new])
         if shown:
             self.section("letters")
             for ch in shown:
@@ -1675,7 +1697,7 @@ def make_thumbnail(cfg, bg, path):
     draw_text_center(d, cfg.get("title", "Уншиж сурцгаая!"), W / 2, 205, 96, (255, 112, 40),
                      stroke=10, stroke_fill=C_WHITE)
     letters, new = overlay_tokens(cfg)
-    tiles = cfg.get("thumb_tiles") if cfg.get("type") != "math" and not new else None
+    tiles = (cfg.get("thumb_big") or cfg.get("thumb_tiles")) if cfg.get("type") != "math" and not new else None
     if tiles:
         for i, (x, y) in enumerate(grid(len(tiles), 372, 300, 30)):
             draw_tile(d, tiles[i], x, y, 300, 230, text_size=150, fill=(255, 238, 160))

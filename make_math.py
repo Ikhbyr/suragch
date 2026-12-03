@@ -27,6 +27,8 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   jump     {start, steps, emoji, name}     steps удаа үсрээд хэд дээр очих вэ? (− бол зүүн тийш)
   neighbors {n, who: [3 emoji], say?}      n-ийн бага хөрш, их хөрш (гурван байшин)
   neighbor  {n, side, who}                 хөршийг олох асуулт. side: "big", "small", "both", "mid" (дундах тоо)
+  bond      {n, emoji, say?}               тооны байшин: n-ийг бүх янзаар хоёр хэсэгт хуваана (1 ба n-1 ...)
+  bondq     {n, a, hide?, emoji}           тооны байшингийн асуулт: "Гурав бол нэг ба хэд?" (hide: "a" | "b")
 """
 import math
 import random
@@ -57,6 +59,7 @@ SECTION_COLORS = {
     "learn": (255, 138, 60), "count": (67, 170, 80), "seq": (33, 140, 230), "compare": (150, 60, 180),
     "split": (0, 150, 160), "add": (67, 170, 80), "sub": (33, 140, 230), "quiz": (235, 70, 70),
     "story": (230, 110, 160), "order": (236, 104, 24), "sides": (150, 60, 180), "line": (0, 150, 160),
+    "bond": (255, 138, 60),
 }
 HOUSE_COLORS = [(255, 170, 120), (255, 214, 80), (140, 200, 250)]   # бага хөрш, тоо, их хөрш
 C_RING = (255, 214, 80)
@@ -1144,13 +1147,122 @@ class MathLesson(M.Lesson):
             self.progress(d, idx, total, ok)
         tl.add(length, draw)
 
+    # -- тооны бүтэц: тооны байшин ------------------------------------
+    def bond_house(self, fr, d, tt, n, rows, cur, hx=930, appear=0.05, hide=None, ok=False):
+        """Дээвэр дээр n, доор нь мөр бүрт a | b. rows: [(a, b, гарах хугацаа)]. cur: идэвхтэй мөр."""
+        s = pop(tt, appear, 0.5)
+        if s <= 0.05:
+            return
+        k = max(1, len(rows))
+        rh = min(92, 330 / k)
+        bw = 330
+        roof_b = 250 if k > 1 else 300
+        top = roof_b - 150
+        body_b = roof_b + k * rh + 24
+        color = (255, 170, 120)
+        d.rounded_rectangle([hx - bw / 2 + 6, roof_b + 6, hx + bw / 2 + 6, body_b + 6], 18, fill=M.C_SHADOW)
+        d.rounded_rectangle([hx - bw / 2, roof_b, hx + bw / 2, body_b], 18, fill=C_WHITE, outline=color, width=6)
+        d.polygon([(hx - bw / 2 - 40, roof_b + 4), (hx, top), (hx + bw / 2 + 40, roof_b + 4)], fill=color)
+        draw_tile(d, str(n), hx, roof_b - 52, 110, 92, scale=s, text_size=70)
+        d.line([hx, roof_b + 12, hx, body_b - 12], fill=(232, 214, 186), width=5)
+        for j, (a, b, t0) in enumerate(rows):
+            if tt < t0:
+                continue
+            y = roof_b + 12 + rh * (j + 0.5)
+            sc = pop(tt, t0, 0.4)
+            on = j == cur
+            if on:
+                d.rounded_rectangle([hx - bw / 2 + 14, y - rh / 2 + 4, hx + bw / 2 - 14, y + rh / 2 - 4], 14, fill=C_HL)
+            for x, v, side in ((hx - 80, a, "a"), (hx + 80, b, "b")):
+                hid = hide == side and not ok
+                fill = C_OK if (hide == side and ok) else (255, 246, 205) if hid else C_WHITE
+                draw_tile(d, "?" if hid else str(v), x, y, rh * 0.95, rh * 0.82, scale=sc, text_size=rh * 0.6,
+                          fill=fill, color=(235, 70, 70) if hid else None)
+
+    @staticmethod
+    def bond_objs(fr, tt, n, e, a_prev, a_cur, t_move, cx=390, cy=360, gone=None):
+        """n зүйлийг a | n-a гэж хоёр бүлэгт хуваана. a өөрчлөгдөхөд зөөлөн шилжинэ."""
+        size = min(88, 470 / (n + 1))
+        step = size * 1.25
+        g = 55
+        p = ease_in_out((tt - t_move) / 0.6) if tt > t_move else 0
+        for i in range(n):
+            x0 = cx + (i - (n - 1) / 2) * step + (-g if i < a_prev else g)
+            x1 = cx + (i - (n - 1) / 2) * step + (-g if i < a_cur else g)
+            paste_emoji(fr, e, x0 + (x1 - x0) * p, cy, size * pop(tt, 0.1 + i * 0.06))
+
+    def bond(self, it):
+        tl, n = self.tl, it["n"]
+        e = it.get("emoji", "🍎")
+        pairs = [(a, n - a) for a in range(1, n)]
+        tl.sound(0.05, SFX_POP)
+        na = self.num(n)
+        tl.sound(0.4, na)
+        t = 0.4 + dur(na) + 0.5
+        intro = self.say(it["say"]) if it.get("say") else None
+        if intro is not None:
+            tl.sound(t, intro)
+            t += dur(intro) + 0.4
+        rows = []
+        for a, b in pairs:
+            tl.sound(t, SFX_WHOOSH)
+            sen = self.say(f"{cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")
+            tl.sound(t + 0.5, sen)
+            rows.append((a, b, t))
+            t += 0.5 + dur(sen) + 0.7
+        length = t + 1.2 + self.extra
+
+        def draw(fr, d, tt):
+            cur = max([j for j, r in enumerate(rows) if r[2] <= tt], default=-1)
+            a_cur = rows[cur][0] if cur >= 0 else 0
+            a_prev = rows[cur - 1][0] if cur > 0 else 0
+            t_move = rows[cur][2] if cur >= 0 else 0
+            if cur < 0:
+                a_prev = a_cur = 0
+            self.bond_objs(fr, tt, n, e, a_prev, a_cur, t_move)
+            if cur >= 0 and tt > t_move + 0.4:
+                for x, v in ((390 - 150, a_cur), (390 + 150, n - a_cur)):
+                    draw_tile(d, str(v), x, 560, 110, 96, scale=pop(tt, t_move + 0.4), text_size=66,
+                              fill=(255, 246, 205))
+            self.bond_house(fr, d, tt, n, rows, cur)
+            draw_your_turn(fr, tt, rows[-1][2] + 0.6, length)
+        tl.add(length, draw)
+
+    def bondq(self, it, idx, total):
+        tl, n, a = self.tl, it["n"], it["a"]
+        b = n - a
+        hide = it.get("hide", "b")
+        e = it.get("emoji", "🍎")
+        q = self.say(f"{cap(NOM[n])} бол {NOM[a]} ба хэд вэ?" if hide == "b" else f"{cap(NOM[n])} бол хэд ба {NOM[b]} вэ?")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for k in range(3):
+            tl.sound(t0 + k, SFX_TICK)
+        t_rev = t0 + 3
+        ans = self.say(f"{cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, ans)
+        length = t_rev + 0.15 + dur(ans) + 1.4 + self.extra / 2
+        rows = [(a, b, 0.2)]
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            self.bond_objs(fr, tt, n, e, a, a, 0)
+            self.bond_house(fr, d, tt, n, rows, -1, hide=hide, ok=ok)
+            if ok:
+                paste_emoji(fr, "⭐", 930 + 190, 200, 80 * pop(tt, t_rev))
+            self.countdown(d, tt, t0, cx=390, cy=590)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
     # -- угсралт -------------------------------------------------------
     def build(self):
         self.intro()
         for sec in self.cfg["sections"]:
             self.section(sec)
             items = sec["items"]
-            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "neighbor")
+            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "neighbor", "bondq")
                        or (it["type"] in ("add", "sub") and it.get("story"))
                        or (it["type"] == "split" and it.get("quiz"))]
             qi = 0

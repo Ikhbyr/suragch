@@ -15,6 +15,8 @@
     return "p";
   };
   const esc = (s) => s.replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  const colorizeAt = (text, idx) =>
+    [...text].map((ch, k) => `<span class="${cls(ch)}${idx.includes(k) ? " hl-letter" : ""}">${esc(ch)}</span>`).join("");
   const colorize = (text, hl) =>
     [...text].map((ch) => `<span class="${cls(ch)}${hl && ch.toLowerCase() === hl ? " hl-letter" : ""}">${esc(ch)}</span>`).join("");
   // хичээлийн жижиг хавтангууд: уншлагад үсэг, математикт тоо/тэмдэг
@@ -375,18 +377,18 @@
         ${l.letter_cards.map((c) => `
           <div class="letter-card">
             <button class="tile big" data-a="${c.a}" aria-label="${c.ch} үсэг">
-              ${colorize(c.ch.toUpperCase() + c.ch)}
+              ${colorize(c.tile || (c.ch.toUpperCase() + c.ch))}
               ${l.new.includes(c.ch) ? `<span class="badge">⭐ Шинэ</span>` : ""}
             </button>
             ${c.example ? `<button class="tile ex" data-a="${c.ea}" aria-label="${c.example}">
               ${c.emoji ? `<span class="em" aria-hidden="true">${c.emoji}</span>` : ""}<span>${c.listen
                 ? [...c.example].map((x) => (l.letters.includes(x.toLowerCase()) ? colorize(x, c.ch) : `<span class="dim">${esc(x)}</span>`)).join("")
-                : colorize(c.example, c.ch)}</span>
+                : c.ehl ? colorizeAt(c.example, c.ehl) : colorize(c.example, c.ch)}</span>
             </button>` : ""}
           </div>`).join("")}
       </div>
       ${(l.listen || []).length ? `<h2 class="listen-title">Сонсоод олъё</h2>
-        <p class="hint">Үг дээр дарж сонсоод, ${esc(l.new.toUpperCase())} үсгийг олоорой.</p>
+        <p class="hint">Үг дээр дарж сонсоод, ${l.listen_hint ? esc(l.listen_hint) : `${esc(l.new.toUpperCase())} үсгийг`} олоорой.</p>
         <div class="word-grid">
           ${l.listen.map((w, i) => `
             <button class="tile word-card listen-card" data-li="${i}" aria-label="${esc(w.w)}">
@@ -409,12 +411,13 @@
   function sylPanel(p, l) {
     const map = {};
     l.syllables.flat().forEach((s) => { map[s.t] = s.a; });
+    const two = l.syllables.flat().some((s) => [...s.t].length === 2);   // "Үе бүтээе": хоёр үсэгтэй үе
     p.innerHTML = `<h2>Үе уншъя</h2>
       <p class="hint">Үе дээр дарж сонсоод, давтаж хэлээрэй.</p>
       ${l.syllables.map((g) => `<div class="syl-group">
         ${g.map((s) => `<button class="tile syl" data-a="${s.a}">${colorize(s.t)}</button>`).join("")}
       </div>`).join("")}
-      <div class="builder">
+      ${two ? `<div class="builder">
         <h2>Үе бүтээе</h2>
         <p class="hint">Хоёр үсэг сонгоод, ямар үе болохыг сонсоорой.</p>
         <div class="slots" aria-live="polite">
@@ -425,7 +428,7 @@
           ${[...l.letters].map((ch) => `<button class="tile key" data-k="${ch}">${colorize(ch)}</button>`).join("")}
           <button class="tile key clear" data-k="">Арилгах</button>
         </div>
-      </div>`;
+      </div>` : ""}`;
     bindAudio(p);
     let picked = [];
     const slots = $(".slots", p);

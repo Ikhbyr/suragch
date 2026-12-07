@@ -31,6 +31,10 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   bondq     {n, a, hide?, emoji}           тооны байшингийн асуулт: "Гурав бол нэг ба хэд?" (hide: "a" | "b")
   term      {a, op, b, emoji?}             "2 + 3" бол илэрхийлэл, "5" бол утга гэдгийг хаалтаар заана
   jump      {..., expr: true}              тоон хэрчмээр илэрхийлэл бодох: "4 + 3 = ?" (steps − бол хасах)
+  expr      {e: "2+3-1"}                   гурван тоотой илэрхийллийн асуулт
+  twostep   {e: "2+3+1"}                   гурван тоотой илэрхийллийг дарааллаар бодно: эхлээд 2+3=5, дараа нь 5+1=6
+  chain     {e, emoji, obj, says?}         зургаар: зүйлс нэмэгдэж, хасагдаж, эцэст нь тоолно
+  jumps     {start, steps: [3, -1], emoji} тоон хэрчмээр гурван тоотой илэрхийлэл: хоёр шат үсрэлт
 """
 import math
 import random
@@ -74,6 +78,48 @@ def expr_sentence(a, op, b, c=None):
         rel = "бага" if a < b else "их" if a > b else "тэнцүү"
         return f"{cap(NOM[a])} {COM[b] if a == b else ABL[b]} {rel}."
     return f"{cap(NOM[a])} {OPS[op]} {NOM[b]} тэнцүү {NOM[c]}."
+
+
+def parse_chain(e):
+    """"2+3-1" -> ([2, 3, 1], ["+", "−"])"""
+    e = e.replace(" ", "").replace("-", "−")
+    nums, ops, cur = [], [], ""
+    for ch in e:
+        if ch in "+−":
+            nums.append(int(cur))
+            ops.append(ch)
+            cur = ""
+        else:
+            cur += ch
+    nums.append(int(cur))
+    return nums, ops
+
+
+def chain_vals(nums, ops):
+    """Алхам бүрийн утга: [2, 5, 4]."""
+    vals = [nums[0]]
+    for o, n in zip(ops, nums[1:]):
+        vals.append(vals[-1] + n if o == "+" else vals[-1] - n)
+    return vals
+
+
+def chain_toks(nums, ops):
+    toks = [str(nums[0])]
+    for o, n in zip(ops, nums[1:]):
+        toks += [o, str(n)]
+    return toks
+
+
+def chain_read(nums, ops):
+    """Жишээ: "хоёр нэмэх гурав хасах нэг"."""
+    w = [NOM[nums[0]]]
+    for o, n in zip(ops, nums[1:]):
+        w += [OPS[o], NOM[n]]
+    return " ".join(w)
+
+
+def chain_sentence(nums, ops):
+    return f"{cap(chain_read(nums, ops))} тэнцүү {NOM[chain_vals(nums, ops)[-1]]}."
 
 
 def cmp_sign(a, b):
@@ -646,8 +692,16 @@ class MathLesson(M.Lesson):
         tl.add(length, draw)
 
     def expr(self, it, idx, total):
-        tl, a, op, b = self.tl, it["a"], it["op"], it["b"]
-        if op in "<>=":
+        tl = self.tl
+        if it.get("e"):
+            nums, ops = parse_chain(it["e"])
+            a, op, b = nums[0], "+", 0
+        else:
+            a, op, b = it["a"], it["op"], it["b"]
+        if it.get("e"):
+            toks = chain_toks(nums, ops) + ["=", str(chain_vals(nums, ops)[-1])]
+            hidden, sen = len(toks) - 1, chain_sentence(nums, ops)
+        elif op in "<>=":
             toks, hidden = [str(a), cmp_sign(a, b), str(b)], 1
             sen = expr_sentence(a, "<", b)
         else:
@@ -656,9 +710,10 @@ class MathLesson(M.Lesson):
             sen = expr_sentence(a, op, b, c)
         tl.sound(0.05, SFX_POP)
         t0 = 0.8
-        for k in range(3):
+        think = it.get("think", 5 if it.get("e") else 3)   # гурван тоотой бол удаан бодно
+        for k in range(think):
             tl.sound(t0 + k, SFX_TICK)
-        t_rev = t0 + 3
+        t_rev = t0 + think
         s = self.say(sen)
         tl.sound(t_rev, SFX_DING)
         tl.sound(t_rev + 0.15, s)
@@ -681,7 +736,7 @@ class MathLesson(M.Lesson):
                 paste_emoji(fr, e, W / 2, 150, 110 * pop(tt, 0.2))
             if ok:
                 paste_emoji(fr, "⭐", W / 2 + 330, 230, 90 * pop(tt, t_rev))
-            self.countdown(d, tt, t0)
+            self.countdown(d, tt, t0, count=think)
             self.progress(d, idx, total, ok)
         tl.add(length, draw)
 
@@ -731,6 +786,220 @@ class MathLesson(M.Lesson):
             if e:
                 paste_emoji(fr, e, W / 2, 130, 110 * pop(tt, 0.2))
             draw_your_turn(fr, tt, t3 + 0.1 + dur(s3) + 0.1, length)
+        tl.add(length, draw)
+
+    # -- гурван тоотой илэрхийлэл ---------------------------------------
+    def twostep(self, it):
+        """Дарааллаар бодох: эхний хоёр тооны утгыг гаргаад, гурав дахь тоог нэмж/хасна."""
+        tl = self.tl
+        nums, ops = parse_chain(it["e"])
+        vals = chain_vals(nums, ops)
+        r1, c = vals[1], vals[2]
+        toks = chain_toks(nums, ops) + ["=", str(c)]
+        toks2 = [str(r1), ops[1], str(nums[2]), "=", str(c)]
+        tl.sound(0.05, SFX_POP)
+        s1 = self.say(cap(chain_read(nums, ops)) + ".")
+        t1 = 0.8
+        tl.sound(t1, s1)
+        t2 = t1 + dur(s1) + 0.5
+        s2 = self.say(f"Эхлээд {NOM[nums[0]]} {OPS[ops[0]]} {NOM[nums[1]]}.")
+        tl.sound(t2, SFX_POP)
+        tl.sound(t2 + 0.15, s2)
+        t2b = t2 + 0.15 + dur(s2) + 0.3
+        s2b = self.say(f"{cap(NOM[r1])} болно.")
+        tl.sound(t2b, SFX_POP)
+        tl.sound(t2b + 0.1, s2b)
+        t3 = t2b + 0.1 + dur(s2b) + 0.5
+        s3 = self.say(f"Одоо {NOM[r1]} {OPS[ops[1]]} {NOM[nums[2]]}.")
+        for k in range(3):
+            tl.sound(t3 + k * 0.15, SFX_POP)
+        tl.sound(t3 + 0.3, s3)
+        t3b = t3 + 0.3 + dur(s3) + 0.3
+        s3b = self.say(f"{cap(NOM[c])} болно.")
+        tl.sound(t3b, SFX_DING)
+        tl.sound(t3b + 0.1, s3b)
+        t4 = t3b + 0.1 + dur(s3b) + 0.5
+        s4 = self.say(chain_sentence(nums, ops))
+        tl.sound(t4, SFX_DING)
+        tl.sound(t4 + 0.1, s4)
+        t = t4 + 0.1 + dur(s4)
+        length = t + 1.6 + self.extra
+        cy1, sz1, cy2, sz2 = 190, 118, 540, 104
+        lay1, lay2 = self.expr_layout(toks, sz1), self.expr_layout(toks2, sz2)
+        starts1 = [0.1 + i * 0.12 for i in range(5)] + [0.8, 0.9]
+        starts2 = [t3, t3 + 0.15, t3 + 0.3, t3b - 0.1, t3b - 0.1]
+        x0, x1 = lay1[0][0] - lay1[0][1] / 2, lay1[2][0] + lay1[2][1] / 2
+        xm, yb = (x0 + x1) / 2, cy1 + sz1 * 0.55 + 16
+        yc = yb + 95
+
+        def draw(fr, d, tt):
+            if tt >= t2:   # эхний хоёр тоог тодруулна
+                p = ease_out(clamp((tt - t2) / 0.4))
+                d.rounded_rectangle([x0 - 16, cy1 - sz1 * 0.62, x0 - 16 + (x1 - x0 + 32) * p, cy1 + sz1 * 0.62],
+                                    30, fill=(255, 236, 170))
+            self.expr_tiles(d, toks, cy1, tt, starts1, size=sz1, hidden=6, ok=tt >= t4)
+            if tt >= t2:   # хаалт
+                col = (33, 140, 230)
+                d.line([x0, yb - 18, x0, yb, x1, yb, x1, yb - 18], fill=col, width=8, joint="curve")
+                d.line([xm, yb, xm, yc - 50], fill=col, width=8)
+            sc = pop(tt, t2b)
+            if sc > 0.02:
+                r = 50 * sc
+                d.ellipse([xm - r, yc - r, xm + r, yc + r], fill=C_HL, outline=(33, 140, 230), width=6)
+                draw_word(d, str(r1), xm, yc, 60 * sc, ref="0")
+            if tt >= t3:   # дунд утгаас доод мөр рүү сум
+                xe, ye = lay2[0][0], cy2 - sz2 * 0.62 - 12
+                p = ease_out(clamp((tt - t3) / 0.5))
+                xs, ys = xm, yc + 54
+                xp, yp = xs + (xe - xs) * p, ys + (ye - ys) * p
+                d.line([xs, ys, xp, yp], fill=(255, 138, 60), width=7)
+                if p > 0.9:
+                    d.polygon([(xe, ye + 6), (xe - 16, ye - 20), (xe + 16, ye - 20)], fill=(255, 138, 60))
+                self.expr_tiles(d, toks2, cy2, tt, starts2, size=sz2, hidden=4, ok=tt >= t3b)
+            draw_your_turn(fr, tt, t, length)
+        tl.add(length, draw)
+
+    def chain(self, it):
+        """Зургаар: эхлээд a зүйл, дараа нь нэмэгдэж эсвэл явж, эцэст нь үлдсэнийг тоолно."""
+        tl = self.tl
+        nums, ops = parse_chain(it["e"])
+        vals = chain_vals(nums, ops)
+        c = vals[-1]
+        e, obj = it.get("emoji", "🍎"), it.get("obj", "")
+        says = it.get("says") or []
+        mxv = max(vals)
+        size = 92 if mxv <= 5 else 78
+        pos = obj_grid(mxv, W / 2, 270, size, gap=0.45)
+        texts = [f"{cap(ATTR[nums[0]])} {obj} байна."]
+        for o, n in zip(ops, nums[1:]):
+            texts.append(f"Дахиад {ATTR[n]} {obj} нэмэгдлээ." if o == "+" else f"Үүнээс {ACC[n]} нь авъя.")
+        texts = [says[j] if j < len(says) and says[j] else txt for j, txt in enumerate(texts)]
+        tl.sound(0.05, SFX_POP)
+        t, st = 0.5, []
+        for j, txt in enumerate(texts):
+            s = self.say(txt)
+            if j:
+                tl.sound(t, SFX_WHOOSH)
+            st.append(t + (0.3 if j else 0))
+            tl.sound(st[-1], s)
+            t = st[-1] + dur(s) + 0.4
+        events = [[] for _ in pos]   # зүйл бүрийн (мөч, "in"/"out", эрэмбэ)
+        for j in range(1, len(vals)):
+            v0, v1 = vals[j - 1], vals[j]
+            for i in (range(v0, v1) if v1 > v0 else range(v1, v0)):
+                events[i].append((st[j], "in" if v1 > v0 else "out", abs(i - v0)))
+        q = self.say("Одоо хэд болов? Тоолъё." if c else "Хэд үлдэв? Юу ч үлдсэнгүй.")
+        tl.sound(t, q)
+        t += dur(q) + 0.3
+        steps = []
+        for i in range(c):
+            cl = self.num(i + 1)
+            tl.sound(t, SFX_TICK)
+            tl.sound(t + 0.05, cl)
+            steps.append(t)
+            t += 0.05 + dur(cl) + 0.22
+        t_eq = t + 0.3
+        tl.sound(t_eq, SFX_POP)
+        tl.sound(t_eq + 0.25, SFX_POP)
+        sen = self.say(chain_sentence(nums, ops))
+        tl.sound(t_eq + 0.6, sen)
+        t = t_eq + 0.6 + dur(sen)
+        length = t + 1.7 + self.extra
+        toks = chain_toks(nums, ops) + ["=", str(c)]
+        starts = [st[0]]
+        for j in range(1, len(vals)):
+            starts += [st[j], st[j] + 0.15]
+        starts += [t_eq, t_eq + 0.25]
+
+        def draw(fr, d, tt):
+            for i, (x, y) in enumerate(pos):
+                ev = [ev for ev in events[i] if tt >= ev[0]]
+                xx = x
+                if not ev:
+                    if i >= nums[0]:
+                        continue
+                    sc = size * pop(tt, st[0] - 0.3 + i * 0.05)
+                elif ev[-1][1] == "out":
+                    t0, _, k = ev[-1]
+                    p = ease_in_out(clamp((tt - t0 - k * 0.08) / 0.9))
+                    r = size * 0.5
+                    d.ellipse([x - r, y - r, x + r, y + r], outline=C_GHOST, width=5)
+                    if p < 1:
+                        paste_emoji(fr, e, x + 700 * p ** 2, y - 260 * p, size * (1 - 0.3 * p))
+                    continue
+                else:
+                    t0, _, k = ev[-1]
+                    p = ease_out(clamp((tt - t0 - k * 0.08) / 0.7))
+                    xx, sc = x + (W - x + 100) * (1 - p), size
+                on = i < len(steps) and tt >= steps[i]
+                if on:
+                    d.ellipse([xx - size * 0.6, y - size * 0.6, xx + size * 0.6, y + size * 0.6], fill=(255, 245, 205))
+                paste_emoji(fr, e, xx, y, sc)
+                if on:
+                    label(d, str(i + 1), xx, y - size * 0.7, 26)
+            self.expr_tiles(d, toks, 590, tt, starts, size=104)
+            draw_your_turn(fr, tt, t + 0.1, length)
+        tl.add(length, draw)
+
+    def jumps(self, it, idx, total):
+        """Тоон хэрчмээр гурван тоотой илэрхийлэл: эхлээд нэг зүг, дараа нь дахин үсэрнэ."""
+        tl, st, ks, mx = self.tl, it["start"], it["steps"], it.get("max", 10)
+        nums, ops = [st] + [abs(k) for k in ks], ["+" if k > 0 else "−" for k in ks]
+        vals = chain_vals(nums, ops)
+        c = vals[-1]
+        q = self.say(f"{cap(chain_read(nums, ops))} хэд вэ?")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for j in range(3):
+            tl.sound(t0 + j, SFX_TICK)
+        t = t0 + 3
+        path, hops, seg, seg_t = [st], [], [], []
+        for j, k in enumerate(ks):
+            s = self.say(f"{cap(ABL[vals[j]])} {'баруун' if k > 0 else 'зүүн'} тийш {ATTR[abs(k)]} удаа үсэрье.")
+            seg_t.append(t)
+            tl.sound(t, s)
+            t += dur(s) + 0.2
+            sg = 1 if k > 0 else -1
+            for _ in range(abs(k)):
+                path.append(path[-1] + sg)
+                tl.sound(t, SFX_POP)
+                hops.append(t)
+                seg.append(j)
+                t += 0.6
+            t += 0.3
+        t_rev = t
+        a = self.say(chain_sentence(nums, ops))
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.15, a)
+        length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
+        toks = chain_toks(nums, ops) + ["=", str(c)]
+        lay = self.expr_layout(toks, 96)
+        cols = [(255, 138, 60), (150, 60, 180)]
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            done = sum(1 for h in hops if tt >= h + 0.35)
+            self.draw_line(d, mx, lambda v: True, hl=c if ok else path[done],
+                           hl_fill=C_OK if ok else C_HL)
+            for i, h in enumerate(hops):   # шат бүр өөр өнгөөр
+                if tt >= h + 0.3:
+                    x0, x1 = sorted((self.line_x(path[i], mx), self.line_x(path[i + 1], mx)))
+                    d.arc([x0, self.LINE_Y - 62, x1, self.LINE_Y + 18], 180, 360, fill=cols[seg[i] % 2], width=6)
+            for j, ts in enumerate(seg_t):   # илэрхийллийн аль хэсгийг бодож байгааг доогуур нь зурна
+                if tt >= ts:
+                    (xa, wa), (xb, wb) = lay[2 * j + 1], lay[2 * j + 2]
+                    p = ease_out(clamp((tt - ts) / 0.4))
+                    xl, xr = xa - wa / 2, xb + wb / 2
+                    d.rounded_rectangle([xl, 140 + 62, xl + (xr - xl) * p, 140 + 74], 6, fill=cols[j % 2])
+            self.expr_tiles(d, toks, 140, tt, [0.1 + i * 0.08 for i in range(len(toks))], size=96,
+                            hidden=len(toks) - 1, ok=ok)
+            x, y = self.hop_xy(tt, path, hops, mx, 100)
+            paste_emoji(fr, it["emoji"], x, y, 100 * pop(tt, 0.1))
+            if ok:
+                paste_emoji(fr, "⭐", x + 60, y - 60, 70 * pop(tt, t_rev))
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
         tl.add(length, draw)
 
     # -- дэс дугаар -----------------------------------------------------
@@ -1328,7 +1597,7 @@ class MathLesson(M.Lesson):
         for sec in self.cfg["sections"]:
             self.section(sec)
             items = sec["items"]
-            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "neighbor", "bondq")
+            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "jumps", "neighbor", "bondq")
                        or (it["type"] in ("add", "sub") and it.get("story"))
                        or (it["type"] == "split" and it.get("quiz"))]
             qi = 0

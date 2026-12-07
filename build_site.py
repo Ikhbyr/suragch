@@ -25,11 +25,23 @@ SITE = os.path.join(ROOT, "site")
 
 def math_data(cfg, R, N):
     """Математикийн хичээл: тооны карт, бодлого, тоглоомын тохиргоо."""
-    from make_math import NOM, ATTR, GEN, ORD, ORDT, expr_sentence, cmp_sign
+    from make_math import (NOM, ATTR, GEN, ORD, ORDT, expr_sentence, cmp_sign, parse_chain, chain_vals,
+                           chain_toks, chain_sentence)
     nums, problems, maxn, kinds = [], [], 0, set()
     for sec in cfg["sections"]:
         for it in sec["items"]:
             ty = it["type"]
+            if it.get("e") or ty == "jumps":   # гурван тоотой илэрхийлэл: тоглоом нь нэмэх/хасах холимог
+                if ty == "jumps":
+                    nm, op = [it["start"]] + [abs(k) for k in it["steps"]], ["+" if k > 0 else "−" for k in it["steps"]]
+                else:
+                    nm, op = parse_chain(it["e"])
+                kinds.update("add" if o == "+" else "sub" for o in op)
+                maxn = max(maxn, *chain_vals(nm, op), *nm)
+                toks = chain_toks(nm, op) + ["=", str(chain_vals(nm, op)[-1])]
+                problems.append({"t": toks, "h": len(toks) - 1, "emoji": it.get("emoji", ""),
+                                 "a": N(chain_sentence(nm, op))})
+                continue
             if ty in ("ordinal", "which", "find", "sides"):   # дэс дугаар
                 kinds.add("ordinal")
                 row = it["row"]

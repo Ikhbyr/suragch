@@ -9117,5 +9117,475 @@ window.LESSONS = [
   ],
   "poster": "img/hicheel_18.png",
   "added": 1796283750
+ },
+ {
+  "id": "hicheel_19",
+  "subject": "mongol",
+  "type": "reading",
+  "grade": 1,
+  "number": 19,
+  "title": "Уншиж сурцгаая!",
+  "letters": "аэийымсрхоуөүвл",
+  "new": "л",
+  "youtube_id": "Y3LY5-bN-3o",
+  "video": "",
+  "topic": "",
+  "glyph": "",
+  "letter_cards": [
+   {
+    "ch": "а",
+    "a": "audio/f13d5c82a872b135.mp3"
+   },
+   {
+    "ch": "э",
+    "a": "audio/edde55db571d52c4.mp3"
+   },
+   {
+    "ch": "и",
+    "a": "audio/8cc7099d94e374f5.mp3"
+   },
+   {
+    "ch": "й",
+    "a": "audio/4205a9cab226b607.mp3"
+   },
+   {
+    "ch": "ы",
+    "a": "audio/80ac3b5601d000c4.mp3"
+   },
+   {
+    "ch": "м",
+    "a": "audio/1f359312b8b20b1b.mp3"
+   },
+   {
+    "ch": "с",
+    "a": "audio/1fa289254a71a306.mp3"
+   },
+   {
+    "ch": "р",
+    "a": "audio/8b2046343c376507.mp3"
+   },
+   {
+    "ch": "х",
+    "a": "audio/e0be8c3a8966e8e8.mp3"
+   },
+   {
+    "ch": "о",
+    "a": "audio/26ee215b74536484.mp3"
+   },
+   {
+    "ch": "у",
+    "a": "audio/603f3277b0660ab1.mp3"
+   },
+   {
+    "ch": "ө",
+    "a": "audio/24d2473a391aa7a1.mp3"
+   },
+   {
+    "ch": "ү",
+    "a": "audio/3fed209253a2315a.mp3"
+   },
+   {
+    "ch": "в",
+    "a": "audio/79baadcbc8870495.mp3"
+   },
+   {
+    "ch": "л",
+    "a": "audio/a0f12ff93353c22e.mp3",
+    "example": "лаа",
+    "emoji": "🕯️",
+    "ea": "audio/afbb03772721268b.mp3",
+    "listen": false
+   }
+  ],
+  "syllables": [
+   [
+    {
+     "t": "ла",
+     "a": "audio/d57233bb36a37670.mp3"
+    },
+    {
+     "t": "лэ",
+     "a": "audio/63f5d29ce0a50451.mp3"
+    },
+    {
+     "t": "ли",
+     "a": "audio/7337ec1ae87d8107.mp3"
+    },
+    {
+     "t": "ло",
+     "a": "audio/85e06a9db5f6ba36.mp3"
+    },
+    {
+     "t": "лу",
+     "a": "audio/e202ddeadaafba44.mp3"
+    },
+    {
+     "t": "лө",
+     "a": "audio/c347e6123c062195.mp3"
+    },
+    {
+     "t": "лү",
+     "a": "audio/90ecd304d98e950c.mp3"
+    }
+   ],
+   [
+    {
+     "t": "ал",
+     "a": "audio/ea248f1d94392065.mp3"
+    },
+    {
+     "t": "эл",
+     "a": "audio/a59b4498ba938536.mp3"
+    },
+    {
+     "t": "ил",
+     "a": "audio/d6f03f740d398812.mp3"
+    },
+    {
+     "t": "ол",
+     "a": "audio/f89481a841ac951f.mp3"
+    },
+    {
+     "t": "ул",
+     "a": "audio/76d0fe6341610540.mp3"
+    },
+    {
+     "t": "өл",
+     "a": "audio/8e2571f8d2c33207.mp3"
+    },
+    {
+     "t": "үл",
+     "a": "audio/5881d63f018a9a84.mp3"
+    }
+   ]
+  ],
+  "words": [
+   {
+    "w": "лаа",
+    "a": "audio/afbb03772721268b.mp3",
+    "emoji": "🕯️",
+    "syl": [
+     {
+      "t": "лаа"
+     }
+    ],
+    "explain": "Лаа асаахад гэрэл гардаг.",
+    "xa": "audio/cec6ed7aa4b654a7.mp3"
+   },
+   {
+    "w": "алим",
+    "a": "audio/2b4c2011895b901d.mp3",
+    "emoji": "🍎",
+    "syl": [
+     {
+      "t": "а",
+      "a": "audio/3c0ef64aecd4ae58.mp3"
+     },
+     {
+      "t": "лим",
+      "a": "audio/871007bc3be31992.mp3"
+     }
+    ],
+    "explain": "Алим амттай жимс.",
+    "xa": "audio/69432db37c49af12.mp3"
+   },
+   {
+    "w": "уул",
+    "a": "audio/a31bf797e6c12fd4.mp3",
+    "emoji": "⛰️",
+    "syl": [
+     {
+      "t": "уул"
+     }
+    ],
+    "explain": "Уул их өндөр байдаг.",
+    "xa": "audio/5e5c811067bdde7b.mp3"
+   },
+   {
+    "w": "үүл",
+    "a": "audio/4c35065a174c8b16.mp3",
+    "emoji": "☁️",
+    "syl": [
+     {
+      "t": "үүл"
+     }
+    ],
+    "explain": "Үүл тэнгэрт хөвдөг.",
+    "xa": "audio/85d4fa9d31d77d93.mp3"
+   },
+   {
+    "w": "хөл",
+    "a": "audio/ad61ec5905bfa104.mp3",
+    "emoji": "🦶",
+    "syl": [
+     {
+      "t": "хөл"
+     }
+    ],
+    "explain": "Бид хөлөөрөө алхдаг.",
+    "xa": "audio/d016ee28c15d87a8.mp3"
+   },
+   {
+    "w": "мэлхий",
+    "a": "audio/6fe7293686114bca.mp3",
+    "emoji": "🐸",
+    "syl": [
+     {
+      "t": "мэл",
+      "a": "audio/f5a1469bd2c597eb.mp3"
+     },
+     {
+      "t": "хий",
+      "a": "audio/48b79b3fa5d68804.mp3"
+     }
+    ],
+    "explain": "Мэлхий сайн үсэрдэг.",
+    "xa": "audio/7a37818ccafd96ca.mp3"
+   }
+  ],
+  "sentences": [
+   {
+    "s": "Молор ирэв.",
+    "a": "audio/5b6f7063d3ab8672.mp3",
+    "emoji": "👧",
+    "story": true,
+    "words": [
+     {
+      "t": "Молор",
+      "a": "audio/26d1d0375ef68d80.mp3"
+     },
+     {
+      "t": "ирэв.",
+      "a": "audio/1f02c471becd17bb.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Молор: Сараа, Амар, алим ав!",
+    "a": "audio/d6c74c8c0734fb76.mp3",
+    "emoji": "🍎",
+    "story": true,
+    "words": [
+     {
+      "t": "Молор:",
+      "a": "audio/26d1d0375ef68d80.mp3"
+     },
+     {
+      "t": "Сараа,",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Амар,",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "алим",
+      "a": "audio/2b4c2011895b901d.mp3"
+     },
+     {
+      "t": "ав!",
+      "a": "audio/3edddaf4f8bf16fd.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Сараа: Хөөх, их алим!",
+    "a": "audio/ebd464d0a60cd354.mp3",
+    "emoji": "👧",
+    "story": true,
+    "words": [
+     {
+      "t": "Сараа:",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Хөөх,",
+      "a": "audio/02763655236a1ff0.mp3"
+     },
+     {
+      "t": "их",
+      "a": "audio/9ddfa7ee135296ad.mp3"
+     },
+     {
+      "t": "алим!",
+      "a": "audio/2b4c2011895b901d.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Амар алим авав.",
+    "a": "audio/0a98b14c3761abf6.mp3",
+    "emoji": "👦",
+    "story": true,
+    "words": [
+     {
+      "t": "Амар",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "алим",
+      "a": "audio/2b4c2011895b901d.mp3"
+     },
+     {
+      "t": "авав.",
+      "a": "audio/acf2baf57d75cda2.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Сараа: Амар, хараарай! Мэлхий!",
+    "a": "audio/07ce62c5f19b985e.mp3",
+    "emoji": "👧",
+    "story": true,
+    "words": [
+     {
+      "t": "Сараа:",
+      "a": "audio/3bac710e9df8f4d0.mp3"
+     },
+     {
+      "t": "Амар,",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "хараарай!",
+      "a": "audio/cf80afb5fa5c2a8b.mp3"
+     },
+     {
+      "t": "Мэлхий!",
+      "a": "audio/6fe7293686114bca.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Мэлхий үсрэв!",
+    "a": "audio/dc9a11ce9e13598f.mp3",
+    "emoji": "🐸",
+    "story": true,
+    "words": [
+     {
+      "t": "Мэлхий",
+      "a": "audio/6fe7293686114bca.mp3"
+     },
+     {
+      "t": "үсрэв!",
+      "a": "audio/4d4133528e4b6e41.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Амар: Мэлхий, алим ав!",
+    "a": "audio/734a85aaf4ddf88f.mp3",
+    "emoji": "👦",
+    "story": true,
+    "words": [
+     {
+      "t": "Амар:",
+      "a": "audio/39e0971a44f859ea.mp3"
+     },
+     {
+      "t": "Мэлхий,",
+      "a": "audio/6fe7293686114bca.mp3"
+     },
+     {
+      "t": "алим",
+      "a": "audio/2b4c2011895b901d.mp3"
+     },
+     {
+      "t": "ав!",
+      "a": "audio/3edddaf4f8bf16fd.mp3"
+     }
+    ]
+   },
+   {
+    "s": "Молор: Хи-хи, Амар!",
+    "a": "audio/3a5b7ef5a8e1e764.mp3",
+    "emoji": "😄",
+    "story": true,
+    "words": [
+     {
+      "t": "Молор:",
+      "a": "audio/26d1d0375ef68d80.mp3"
+     },
+     {
+      "t": "Хи-хи,",
+      "a": "audio/1d3c1155cf08328d.mp3"
+     },
+     {
+      "t": "Амар!",
+      "a": "audio/39e0971a44f859ea.mp3"
+     }
+    ]
+   }
+  ],
+  "listen": [
+   {
+    "w": "лууван",
+    "a": "audio/ff951cf163bac8f9.mp3",
+    "emoji": "🥕",
+    "hl": [
+     0
+    ]
+   },
+   {
+    "w": "бөмбөлөг",
+    "a": "audio/270940e5f3a65c88.mp3",
+    "emoji": "🎈",
+    "hl": [
+     5
+    ]
+   },
+   {
+    "w": "далай",
+    "a": "audio/23b93d728cf0d1ee.mp3",
+    "emoji": "🌊",
+    "hl": [
+     2
+    ]
+   },
+   {
+    "w": "луу",
+    "a": "audio/4e1ce3cd389d4c13.mp3",
+    "emoji": "🐉",
+    "hl": [
+     0
+    ]
+   }
+  ],
+  "story_title": "Молор",
+  "story_emoji": "🍎",
+  "game": [
+   {
+    "w": "лаа",
+    "a": "audio/afbb03772721268b.mp3",
+    "emoji": "🕯️"
+   },
+   {
+    "w": "алим",
+    "a": "audio/2b4c2011895b901d.mp3",
+    "emoji": "🍎"
+   },
+   {
+    "w": "уул",
+    "a": "audio/a31bf797e6c12fd4.mp3",
+    "emoji": "⛰️"
+   },
+   {
+    "w": "үүл",
+    "a": "audio/4c35065a174c8b16.mp3",
+    "emoji": "☁️"
+   },
+   {
+    "w": "хөл",
+    "a": "audio/ad61ec5905bfa104.mp3",
+    "emoji": "🦶"
+   },
+   {
+    "w": "мэлхий",
+    "a": "audio/6fe7293686114bca.mp3",
+    "emoji": "🐸"
+   }
+  ],
+  "poster": "img/hicheel_19.png",
+  "added": 1796636096
  }
 ];

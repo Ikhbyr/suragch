@@ -2716,6 +2716,259 @@ window.LESSONS = [
   "added": 1796267736
  },
  {
+  "id": "1-math-hicheel_17",
+  "subject": "math",
+  "type": "math",
+  "grade": 1,
+  "number": 17,
+  "title": "Тоолж сурцгаая!",
+  "youtube_id": "MNuKnQlIL-Y",
+  "video": "",
+  "glyph": "2+3",
+  "chips": [
+   "+",
+   "−",
+   "="
+  ],
+  "new_chips": [],
+  "topic": "Илэрхийлэл бодъё",
+  "nums": [],
+  "problems": [
+   {
+    "t": [
+     "2",
+     "+",
+     "3",
+     "=",
+     "5"
+    ],
+    "h": 4,
+    "emoji": "🍎",
+    "a": "audio/da89b9c589bf6b4d.mp3"
+   },
+   {
+    "t": [
+     "5",
+     "−",
+     "1",
+     "=",
+     "4"
+    ],
+    "h": 4,
+    "emoji": "🎈",
+    "a": "audio/d7abd960230771a7.mp3"
+   },
+   {
+    "t": [
+     "3",
+     "+",
+     "2",
+     "=",
+     "5"
+    ],
+    "h": 4,
+    "emoji": "🐟",
+    "a": "audio/946205d51475b199.mp3"
+   },
+   {
+    "t": [
+     "6",
+     "−",
+     "2",
+     "=",
+     "4"
+    ],
+    "h": 4,
+    "emoji": "🎈",
+    "a": "audio/fb673b358b129bf8.mp3"
+   },
+   {
+    "line": true,
+    "at": 4,
+    "t": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "h": 7,
+    "jump": 3,
+    "emoji": "🐸",
+    "a": "audio/7994e048045337a4.mp3"
+   },
+   {
+    "line": true,
+    "at": 7,
+    "t": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "h": 5,
+    "jump": -2,
+    "emoji": "🐰",
+    "a": "audio/7471923cf0e2c3f4.mp3"
+   },
+   {
+    "line": true,
+    "at": 2,
+    "t": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "h": 7,
+    "jump": 5,
+    "emoji": "🐸",
+    "a": "audio/ec011ff6b201da51.mp3"
+   },
+   {
+    "t": [
+     "2",
+     "+",
+     "6",
+     "=",
+     "8"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/2f28cdaf3316c0dc.mp3"
+   },
+   {
+    "t": [
+     "9",
+     "−",
+     "3",
+     "=",
+     "6"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/cc176f3dd3b4c586.mp3"
+   },
+   {
+    "t": [
+     "5",
+     "+",
+     "4",
+     "=",
+     "9"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/92854caf31e054bf.mp3"
+   },
+   {
+    "t": [
+     "8",
+     "−",
+     "6",
+     "=",
+     "2"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/115d264ced9e37ef.mp3"
+   },
+   {
+    "t": [
+     "3",
+     "+",
+     "7",
+     "=",
+     "10"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/1ba234232da3d0d6.mp3"
+   },
+   {
+    "t": [
+     "10",
+     "−",
+     "5",
+     "=",
+     "5"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/06366fcc8d233fb9.mp3"
+   },
+   {
+    "t": [
+     "6",
+     "+",
+     "1",
+     "=",
+     "7"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/1642f834413ce223.mp3"
+   },
+   {
+    "t": [
+     "7",
+     "−",
+     "7",
+     "=",
+     "0"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/36d76ac96261a236.mp3"
+   }
+  ],
+  "game": {
+   "kind": "mix",
+   "max": 10
+  },
+  "num_audio": [
+   "audio/a561a76400c1e96d.mp3",
+   "audio/39fd9a6d8d631106.mp3",
+   "audio/b3ce657f9ca4ad9b.mp3",
+   "audio/2cd6539cff19d368.mp3",
+   "audio/2b01aaf591d818d6.mp3",
+   "audio/e50f7a89deee9f87.mp3",
+   "audio/2cacd7b096b4b680.mp3",
+   "audio/ce0e43c3dca29a85.mp3",
+   "audio/bb58e42f8b59e820.mp3",
+   "audio/50e00a29a2e4b25f.mp3",
+   "audio/4ed423d7a7ff7204.mp3"
+  ],
+  "q_audio": "audio/a5c7f4decf589ed4.mp3",
+  "cmp_audio": {
+   "<": "audio/012767f502862de4.mp3",
+   ">": "audio/31ec662d2b3f2c6a.mp3",
+   "=": "audio/8347b987d02ee978.mp3"
+  },
+  "poster": "img/1-math-hicheel_17.png",
+  "added": 1796616105
+ },
+ {
   "id": "hicheel_01",
   "subject": "mongol",
   "type": "reading",
@@ -8593,6 +8846,6 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_18.png",
-  "added": 1796283728
+  "added": 1796283750
  }
 ];

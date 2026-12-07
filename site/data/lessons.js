@@ -3040,7 +3040,7 @@ window.LESSONS = [
      "6"
     ],
     "h": 6,
-    "emoji": "🐟",
+    "emoji": "",
     "a": "audio/5e5cb279b58dd62b.mp3"
    },
    {
@@ -3054,7 +3054,7 @@ window.LESSONS = [
      "4"
     ],
     "h": 6,
-    "emoji": "🎈",
+    "emoji": "",
     "a": "audio/3d97d139f0eb1067.mp3"
    },
    {
@@ -3068,7 +3068,7 @@ window.LESSONS = [
      "7"
     ],
     "h": 6,
-    "emoji": "🐸",
+    "emoji": "",
     "a": "audio/23ccbd56ff7cb99d.mp3"
    },
    {
@@ -3082,7 +3082,7 @@ window.LESSONS = [
      "3"
     ],
     "h": 6,
-    "emoji": "🐰",
+    "emoji": "",
     "a": "audio/f6a5c382fc96a425.mp3"
    },
    {
@@ -3096,7 +3096,7 @@ window.LESSONS = [
      "5"
     ],
     "h": 6,
-    "emoji": "🐸",
+    "emoji": "",
     "a": "audio/2f5333ac63c2d724.mp3"
    },
    {
@@ -3236,7 +3236,7 @@ window.LESSONS = [
    "=": "audio/8347b987d02ee978.mp3"
   },
   "poster": "img/1-math-hicheel_18.png",
-  "added": 1796635466
+  "added": 1796635477
  },
  {
   "id": "hicheel_01",

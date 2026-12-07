@@ -678,7 +678,7 @@
           <button class="tile prob" data-i="${i}" aria-label="Хариуг харах">
             ${q.emoji && !q.line ? `<span class="em" aria-hidden="true">${q.emoji}</span>` : ""}
             ${q.row ? `<span class="prob-row"><span class="dir">${q.right ? "⬅️" : "➡️"}</span>${rowHtml(q.row, q.ring)}</span>` : ""}
-            ${q.line ? lineHtml(q.t, q.h, q.at, q.emoji, q.jump) : `<span class="expr">${tokHtml(q.t, q.h)}</span>`}
+            ${q.line ? lineHtml(q.t, q.h, q.at, q.emoji, q.jump) : `<span class="expr${q.t.length > 5 ? " long" : ""}">${tokHtml(q.t, q.h)}</span>`}
           </button>`).join("")}
       </div>`;
     $$(".prob", p).forEach((row) => row.addEventListener("click", () => {

@@ -39,7 +39,7 @@ def math_data(cfg, R, N):
                 kinds.update("add" if o == "+" else "sub" for o in op)
                 maxn = max(maxn, *chain_vals(nm, op), *nm)
                 toks = chain_toks(nm, op) + ["=", str(chain_vals(nm, op)[-1])]
-                problems.append({"t": toks, "h": len(toks) - 1, "emoji": it.get("emoji", ""),
+                problems.append({"t": toks, "h": len(toks) - 1, "emoji": "",   # урт илэрхийлэл: утсанд багтана
                                  "a": N(chain_sentence(nm, op))})
                 continue
             if ty in ("ordinal", "which", "find", "sides"):   # дэс дугаар

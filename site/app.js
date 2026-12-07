@@ -393,7 +393,7 @@
           ${l.listen.map((w, i) => `
             <button class="tile word-card listen-card" data-li="${i}" aria-label="${esc(w.w)}">
               <span class="em" aria-hidden="true">${w.emoji || ""}</span>
-              <span class="word">${[...w.w].map((ch, k) => `<span class="${w.hl.includes(k) ? `${cls(ch)} lt` : "dim"}">${esc(ch)}</span>`).join("")}</span>
+              <span class="word${[...w.w].length > 6 ? " long" : ""}">${[...w.w].map((ch, k) => `<span class="${w.hl.includes(k) ? `${cls(ch)} lt` : "dim"}">${esc(ch)}</span>`).join("")}</span>
             </button>`).join("")}
         </div>` : ""}`;
     $$(".listen-card", p).forEach((b) => b.addEventListener("click", () => {

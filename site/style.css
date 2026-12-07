@@ -450,6 +450,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .mgame .pic .objs { font-size: 34px; max-width: 220px; }
   .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .listen-card .word { font-size: 34px; }
+  .listen-card .word.long { font-size: 26px; }
   .word { font-size: 40px; }
   .word-card .em { font-size: 46px; min-height: 52px; }
   .sw { font-size: 40px; }

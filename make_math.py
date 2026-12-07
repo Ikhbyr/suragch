@@ -29,6 +29,8 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   neighbor  {n, side, who}                 хөршийг олох асуулт. side: "big", "small", "both", "mid" (дундах тоо)
   bond      {n, emoji, say?}               тооны байшин: n-ийг бүх янзаар хоёр хэсэгт хуваана (1 ба n-1 ...)
   bondq     {n, a, hide?, emoji}           тооны байшингийн асуулт: "Гурав бол нэг ба хэд?" (hide: "a" | "b")
+  term      {a, op, b, emoji?}             "2 + 3" бол илэрхийлэл, "5" бол утга гэдгийг хаалтаар заана
+  jump      {..., expr: true}              тоон хэрчмээр илэрхийлэл бодох: "4 + 3 = ?" (steps − бол хасах)
 """
 import math
 import random
@@ -197,14 +199,21 @@ class MathLesson(M.Lesson):
             fill = (235, 70, 70) if j < idx or (j == idx and done) else (225, 225, 232)
             d.ellipse([x - 10, 690 - 10, x + 10, 690 + 10], fill=fill)
 
-    def expr_tiles(self, d, toks, cy, t, starts, size=118, hidden=None, ok=False):
-        """"2 + 1 = 3" мөрийг хавтангаар зурна. hidden: "?" болгох индекс."""
+    @staticmethod
+    def expr_layout(toks, size):
+        """Хавтан бүрийн төв x ба өргөн."""
         widths = [size * (1.15 if len(tk) > 1 else 0.95) if tk not in "+−-=<>?" else size * 0.7 for tk in toks]
         gap = 14
         x = W / 2 - (sum(widths) + gap * (len(toks) - 1)) / 2
-        for i, (tk, w) in enumerate(zip(toks, widths)):
-            cx = x + w / 2
+        out = []
+        for w in widths:
+            out.append((x + w / 2, w))
             x += w + gap
+        return out
+
+    def expr_tiles(self, d, toks, cy, t, starts, size=118, hidden=None, ok=False):
+        """"2 + 1 = 3" мөрийг хавтангаар зурна. hidden: "?" болгох индекс."""
+        for i, (tk, (cx, w)) in enumerate(zip(toks, self.expr_layout(toks, size))):
             s = pop(t, starts[i]) if starts else 1
             if tk in "+−-=<>":
                 draw_text_center(d, tk, cx, cy, size * 0.75 * s, C_INK)
@@ -676,6 +685,54 @@ class MathLesson(M.Lesson):
             self.progress(d, idx, total, ok)
         tl.add(length, draw)
 
+    def term(self, it):
+        """"2 + 3" гэдэг нь илэрхийлэл, "= 5" нь түүний утга: хоёуланг нь хаалтаар заана."""
+        tl, a, op, b = self.tl, it["a"], it["op"], it["b"]
+        c = a + b if op == "+" else a - b
+        toks = [str(a), op, str(b), "=", str(c)]
+        tl.sound(0.05, SFX_POP)
+        s1 = self.say(f"{cap(NOM[a])} {OPS[op]} {NOM[b]}. Ингэж бичсэнийг илэрхийлэл гэнэ.")
+        t1 = 0.9
+        tl.sound(t1, s1)
+        t_br1 = t1 + dur(s1) * 0.5
+        tl.sound(t_br1, SFX_POP)
+        t2 = t1 + dur(s1) + 0.6
+        tl.sound(t2, SFX_POP)
+        tl.sound(t2 + 0.25, SFX_POP)
+        s2 = self.say(expr_sentence(a, op, b, c))
+        tl.sound(t2 + 0.6, s2)
+        t3 = t2 + 0.6 + dur(s2) + 0.4
+        s3 = self.say(f"{cap(NOM[c])} бол энэ илэрхийллийн утга.")
+        tl.sound(t3, SFX_DING)
+        tl.sound(t3 + 0.1, s3)
+        t = t3 + 0.1 + dur(s3)
+        length = t + 1.6 + self.extra
+        size, cy = 140, 330
+        starts = [0.1, 0.3, 0.5, t2, t2 + 0.25]
+        lay = self.expr_layout(toks, size)
+        e = it.get("emoji")
+
+        def bracket(d, x0, x1, label_text, col, sc):
+            if sc <= 0.02:
+                return
+            y = cy + size * 0.62 + 18
+            d.line([x0, y - 22, x0, y, x1, y, x1, y - 22], fill=col, width=8, joint="curve")
+            xm = (x0 + x1) / 2
+            d.line([xm, y, xm, y + 22], fill=col, width=8)
+            bw = 60 + 30 * len(label_text)
+            d.rounded_rectangle([xm - bw / 2 * sc, y + 34, xm + bw / 2 * sc, y + 34 + 76 * sc], int(36 * sc), fill=col)
+            draw_text_center(d, label_text, xm, y + 34 + 38 * sc, 48 * sc, C_WHITE)
+
+        def draw(fr, d, tt):
+            self.expr_tiles(d, toks, cy, tt, starts, size=size)
+            (xa, wa), (xb, wb), (xc, wc) = lay[0], lay[2], lay[4]
+            bracket(d, xa - wa / 2, xb + wb / 2, "илэрхийлэл", (33, 140, 230), pop(tt, t_br1))
+            bracket(d, xc - wc / 2, xc + wc / 2, "утга", (67, 170, 80), pop(tt, t3))
+            if e:
+                paste_emoji(fr, e, W / 2, 130, 110 * pop(tt, 0.2))
+            draw_your_turn(fr, tt, t3 + 0.1 + dur(s3) + 0.1, length)
+        tl.add(length, draw)
+
     # -- дэс дугаар -----------------------------------------------------
     def ordn(self, n):
         return self.read(cap(ORD[n]) + ".")
@@ -1025,8 +1082,14 @@ class MathLesson(M.Lesson):
         """Эхний тооноос хэд үсрээд хаана очих вэ? steps: + баруун, − зүүн."""
         tl, st, k, mx = self.tl, it["start"], it["steps"], it.get("max", 10)
         end, sg = st + k, 1 if k > 0 else -1
-        q = self.say(f"{it['name']} {NOM[st]} дээр байна. {'Баруун' if k > 0 else 'Зүүн'} тийш "
-                     f"{ATTR[abs(k)]} удаа үсэрнэ. Хэд дээр очих вэ?")
+        ex = it.get("expr")
+        op = "+" if k > 0 else "−"
+        if ex:   # "4 + 3 = ?": дөрвөөс баруун тийш гурав үсэрнэ
+            q = self.say(f"{cap(NOM[st])} {OPS[op]} {NOM[abs(k)]} хэд вэ? {cap(ABL[st])} "
+                         f"{'баруун' if k > 0 else 'зүүн'} тийш {ATTR[abs(k)]} удаа үсэрье.")
+        else:
+            q = self.say(f"{it['name']} {NOM[st]} дээр байна. {'Баруун' if k > 0 else 'Зүүн'} тийш "
+                         f"{ATTR[abs(k)]} удаа үсэрнэ. Хэд дээр очих вэ?")
         tl.sound(0.05, SFX_POP)
         tl.sound(0.5, q)
         t0 = 0.5 + dur(q) + 0.3
@@ -1038,7 +1101,8 @@ class MathLesson(M.Lesson):
             hops.append(t)
             t += 0.6
         t_rev = t + 0.05
-        a = self.num(end)
+        a = self.say(expr_sentence(st, op, abs(k), end)) if ex else self.num(end)
+        toks = [str(st), op, str(abs(k)), "=", str(end)]
         tl.sound(t_rev, SFX_DING)
         tl.sound(t_rev + 0.15, a)
         length = t_rev + 0.15 + dur(a) + 1.4 + self.extra / 2
@@ -1048,7 +1112,9 @@ class MathLesson(M.Lesson):
             self.draw_line(d, mx, lambda v: True, hl=end if ok else st if tt < t0 + 3 else None,
                            hl_fill=C_OK if ok else C_HL)
             self.trail(d, tt, path, hops, mx)
-            for j in range(abs(k)):   # хэдэн удаа, аль зүг рүү: сум тус бүр нэг үсрэлт
+            if ex:
+                self.expr_tiles(d, toks, 140, tt, [0.1 + i * 0.08 for i in range(5)], size=96, hidden=4, ok=ok)
+            for j in range(0 if ex else abs(k)):   # хэдэн удаа, аль зүг рүү: сум тус бүр нэг үсрэлт
                 xc, sc = W / 2 + (j - (abs(k) - 1) / 2) * 92, pop(tt, 0.6 + j * 0.2)
                 if sc > 0.05:
                     col = (67, 170, 80) if j < sum(1 for h in hops if tt >= h) else (255, 138, 60)

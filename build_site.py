@@ -67,7 +67,10 @@ def math_data(cfg, R, N):
                                          "a": R(M.cap(NOM[n - 1 + h]) + ".")})
                 continue
             if ty in ("line", "online", "jumpto", "jump"):   # тоон хэрчим
-                kinds.add("line")
+                if ty == "jump" and it.get("expr"):   # илэрхийлэл бодох: тоглоом нь нэмэх/хасах
+                    kinds.add("add" if it["steps"] > 0 else "sub")
+                else:
+                    kinds.add("line")
                 maxn = 10
                 if ty == "line" and not nums:
                     nums += [{"n": n, "word": NOM[n], "emoji": it.get("emoji", "🐸") if n else "", "sa": ""} for n in range(11)]
@@ -77,8 +80,10 @@ def math_data(cfg, R, N):
                                      "h": n, "emoji": it["emoji"] if ty == "online" else "", "a": R(M.cap(NOM[n]) + ".")})
                 elif ty == "jump":
                     st, k = it["start"], it["steps"]
+                    ans = (N(expr_sentence(st, "+" if k > 0 else "−", abs(k), st + k)) if it.get("expr")
+                           else R(M.cap(NOM[st + k]) + "."))
                     problems.append({"line": True, "at": st, "t": [str(v) for v in range(11)], "h": st + k,
-                                     "jump": k, "emoji": it["emoji"], "a": R(M.cap(NOM[st + k]) + ".")})
+                                     "jump": k, "emoji": it["emoji"], "a": ans})
                 continue
             if ty in ("bond", "bondq"):   # тооны бүтэц: тооны байшин
                 kinds.add("bond")
@@ -90,6 +95,8 @@ def math_data(cfg, R, N):
                                      "h": 2 if ty == "bondq" and it.get("hide") == "a" else 4,
                                      "emoji": it.get("emoji", ""), "a": N(f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
                 continue
+            if ty == "term":   # илэрхийлэл, утга: энгийн бодлого шиг
+                ty = "expr"
             kinds.add(ty if ty != "expr" else ("compare" if it["op"] in "<>=" else "sub" if it["op"] != "+" else "add"))
             for k in ("n", "a", "b", "to", "from"):
                 if isinstance(it.get(k), int):

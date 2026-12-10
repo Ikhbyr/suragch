@@ -445,7 +445,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .num-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .num-big { font-size: 76px; }
   .objs { font-size: 28px; }
-  .prob-list { grid-template-columns: 1fr; }
+  .prob-list { grid-template-columns: minmax(0, 1fr); }
   .expr { font-size: 38px; }
   .expr.big { font-size: 48px; }
   .expr.long { font-size: 30px; gap: 4px; }
@@ -478,9 +478,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op.word { font-size: .6em; font-weight: 800; color: #56608a; }
 .story-title { margin-top: 26px; }
 .mgame .pic .objs.row { max-width: none; }
+.mgame .pic .objs.f5 { display: grid; grid-template-columns: repeat(5, auto); font-size: 30px; line-height: 1.15; max-width: none; }
 @media (max-width: 520px) {
   .prob-row .objs, .ord-grid .num-objs .objs.row { font-size: 19px; }
   .mgame .pic .objs.row { font-size: 28px; }
+  /* зурагтай бодлого: зураг дээр, илэрхийлэл доор нэг мөрөнд */
+  .prob:has(> .em):not(:has(.prob-row)):not(:has(.nline)) { flex-direction: column; gap: 2px; }
+  .prob > .em { font-size: 34px; }
 }
 
 /* тоон хэрчим */

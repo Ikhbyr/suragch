@@ -598,7 +598,7 @@
   }
 
   // ------------------------------------------------ математик
-  const objs = (e, n) => `<span class="objs" aria-hidden="true">${Array.from({ length: n }, (_, i) =>
+  const objs = (e, n, cls = "") => `<span class="objs${cls}" aria-hidden="true">${Array.from({ length: n }, (_, i) =>
     `<span class="ob" style="animation-delay:${i * 90}ms">${e}</span>`).join("")}</span>`;
 
   // эгнээ: ring - тэмдэглэх зүйлийн индекс
@@ -714,8 +714,19 @@
     }
     const make = () => {
       let kind = l.game.kind;
-      if (kind === "mix") kind = ["add", "sub", "compare"][rnd(0, 2)];
+      const big = max > 10;   // 20 хүртэл: арав ба хэд, аравт шилжихгүй
+      if (kind === "mix") kind = big ? ["add", "sub"][rnd(0, 1)] : ["add", "sub", "compare"][rnd(0, 2)];
       const e = EMO[rnd(0, EMO.length - 1)];
+      if (big && kind === "add") {
+        const x = rnd(0, 8), a = 10 + x, b = rnd(1, 9 - x), c = a + b;
+        return { pic: `${objs(e, a, " f5")}<span class="op">+</span>${objs(e, b, " f5")}`,
+                 q: tokHtml([String(a), "+", String(b), "=", String(c)], 4), ans: String(c), opts: numOpts(c, 10, 20) };
+      }
+      if (big && kind === "sub") {
+        const x = rnd(1, 9), a = 10 + x, b = rnd(1, x), c = a - b;
+        return { pic: objs(e, a, " f5"), q: tokHtml([String(a), "−", String(b), "=", String(c)], 4), ans: String(c),
+                 opts: numOpts(c, 10, 20), strike: b };
+      }
       if (kind === "ordinal") {
         const k = rnd(4, Math.max(4, Math.min(8, max))), i = rnd(0, k - 1);
         const pool = shuffle(EMO);

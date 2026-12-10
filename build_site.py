@@ -137,7 +137,8 @@ def math_data(cfg, R, N):
                 op = "+" if ty == "add" or it.get("op") == "+" else "−"
                 a, b = it["a"], it["b"]
                 c = a + b if op == "+" else a - b
-                problems.append({"t": [str(a), op, str(b), "=", str(c)], "h": 4, "emoji": e,
+                problems.append({"t": [str(a), op, str(b), "=", str(c)], "h": 4,
+                                 "emoji": e if max(a, b, c) < 10 else "",   # хоёр оронтой тоо: утсанд нэг мөрөнд
                                  "a": N(expr_sentence(a, op, b, c))})
             elif ty == "compare" or (ty == "expr" and it["op"] in "<>="):
                 a, b = it["a"], it["b"]
@@ -172,7 +173,7 @@ def math_data(cfg, R, N):
     return {
         "chips": [str(c) for c in cfg["chips"]], "new_chips": [str(c) for c in cfg.get("new_chips", [])],
         "topic": cfg["topic"], "nums": nums, "problems": problems,
-        "game": {"kind": game, "max": max(3, min(10, maxn))},
+        "game": {"kind": game, "max": max(3, min(20, maxn))},
         "num_audio": [R(M.cap(w) + ".") for w in NOM],
         **({"ord_audio": [R(M.cap(w) + ".") if w else "" for w in ORD], "ord_q_audio": N("Хэд дэх вэ?")}
            if "ordinal" in kinds else {}),

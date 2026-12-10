@@ -16,6 +16,8 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   split    {n, a, b, emoji}                тоог хоёр хэсэгт задлана
   add      {a, b, emoji, obj, say1?, say2?, story?}   нэмэх (story: тоолохгүй, асуулт болгоно)
   sub      {a, b, emoji, obj, say1?, say2?, story?}   хасах
+  add/sub  {..., count_on: true}       нэмэх: a-аас цааш тоолно, хасах: нэг нэгээр авч буцааж тоолно (20 хүртэл)
+  jump     {..., max: 20}               20 хүртэлх тоон хэрчим
   expr     {a, op, b}                      "2 + 1 = ?" асуулт (op: + − <>)
   ordinal  {row: [emoji...], say?}         эгнээг дэс дугаараар тоолно (нэгдүгээр, хоёрдугаар...)
   which    {row, target, names?, ask?, answer?}   тэмдэглэсэн зүйл хэд дэх вэ? (target: 0-ээс)
@@ -58,7 +60,11 @@ ACC = ["тэгийг", "нэгийг", "хоёрыг", "гурвыг", "дөрв
        "есийг", "арвыг"]
 GEN = ["тэгийн", "нэгийн", "хоёрын", "гурвын", "дөрвийн", "тавын", "зургаагийн", "долоогийн",
        "наймын", "есийн", "арвын"]
-OPS = {"+": "нэмэх", "−": "хасах", "-": "хасах"}
+# 11-19: "арван" + сүүлийн тоо (тийн ялгал сүүлийн үгэнд), 20: хорь
+for _forms, _twenty in ((NOM, "хорь"), (ATTR, "хорин"), (ABL, "хориос"), (COM, "хорьтой"),
+                        (ACC, "хорийг"), (GEN, "хорийн")):
+    _forms += ["арван " + w for w in _forms[1:10]] + [_twenty]
+OPS ={"+": "нэмэх", "−": "хасах", "-": "хасах"}
 # Дэс дугаар: нэгдүгээр... аравдугаар, байрын тийн ялгал (+т)
 ORD = ["", "нэгдүгээр", "хоёрдугаар", "гуравдугаар", "дөрөвдүгээр", "тавдугаар", "зургадугаар",
        "долдугаар", "наймдугаар", "есдүгээр", "аравдугаар"]
@@ -645,11 +651,28 @@ class MathLesson(M.Lesson):
         t = t2 + 0.3 + dur(s2) + 0.4
         counted = list(pa) + list(pb) if add else pa[:c]
         steps = []
+        marks = {}    # зүйлийн индекс -> (тоолох мөч, шошго)
+        leave = {}    # хасах: зүйл бүрийн явах мөч
         if story and it.get("question"):
             q = self.say(it["question"])
             tl.sound(t, q)
             t += dur(q) + 0.3
-        if not story:
+        if it.get("count_on") and not story:   # нэмэх: a-аас цааш, хасах: нэг нэгээр авч буцааж тоолно
+            q = self.say(f"{cap(ABL[a])} цааш тоолъё." if add else f"{cap(ABL[a])} буцааж тоолъё.")
+            tl.sound(t, q)
+            t += dur(q) + 0.3
+            for j in range(b):
+                v = a + 1 + j if add else a - 1 - j
+                cl = self.num(v)
+                tl.sound(t, SFX_TICK if add else SFX_WHOOSH)
+                tl.sound(t + 0.05, cl)
+                if add:
+                    marks[a + j] = (t, v)
+                else:
+                    leave[a - 1 - j] = t
+                t += 0.05 + dur(cl) + 0.35
+            t += 0.3
+        elif not story:
             q = self.say("Бүгд хэд болов? Тоолъё." if add else
                          "Хэд үлдэв? Тоолъё." if c else "Хэд үлдэв? Юу ч үлдсэнгүй.")
             tl.sound(t, q)
@@ -659,6 +682,7 @@ class MathLesson(M.Lesson):
                 tl.sound(t, SFX_TICK)
                 tl.sound(t + 0.05, cl)
                 steps.append(t)
+                marks[i] = (t, i + 1)
                 t += 0.05 + dur(cl) + 0.22
             t += 0.3
         toks = [str(a), "+" if add else "−", str(b), "=", str(c)]
@@ -685,32 +709,37 @@ class MathLesson(M.Lesson):
             # эхний бүлэг
             for i, (x, y) in enumerate(pa):
                 gone = (not add) and i >= c
-                if gone and tt >= t2:
-                    p = ease_in_out((tt - t2) / 0.9)
+                lt = leave.get(i, t2)
+                if gone and tt >= lt:
+                    p = ease_in_out((tt - lt) / 0.9)
                     r = size * 0.5
                     d.ellipse([x - r, y - r, x + r, y + r], outline=C_GHOST, width=5)
                     if p < 1:
                         paste_emoji(fr, e, x + 700 * p ** 2, y - 260 * p, size * (1 - 0.3 * p))
                     continue
-                on = i < len(steps) and tt >= steps[i]
+                on = i in marks and tt >= marks[i][0]
                 if on:
                     d.ellipse([x - size * 0.6, y - size * 0.6, x + size * 0.6, y + size * 0.6], fill=(255, 245, 205))
                 paste_emoji(fr, e, x, y, size * pop(tt, t1 - 0.3 + i * 0.05))
                 if on:
-                    label(d, str(i + 1), x, y - size * 0.7, 26)
+                    label(d, str(marks[i][1]), x, y - size * 0.7, 26)
+            if it.get("count_on") and add and tt >= t2:   # эхний бүлгийн тоо
+                ys = [y for _, y in pa]
+                draw_tile(d, str(a), (min(x for x, _ in pa) + max(x for x, _ in pa)) / 2, max(ys) + size * 1.05,
+                          84, 70, scale=pop(tt, t2), text_size=48, fill=(255, 246, 205))
             # нэмэгдэх бүлэг
             if add and tt >= t2:
                 draw_text_center(d, "+", W / 2, 280, 110 * pop(tt, t2), C_INK)
                 for j, (x, y) in enumerate(pb):
                     p = ease_out((tt - t2 - j * 0.08) / 0.7)
                     k = len(pa) + j
-                    on = k < len(steps) and tt >= steps[k]
+                    on = k in marks and tt >= marks[k][0]
                     xx = x + (W - x + 100) * (1 - p)
                     if on:
                         d.ellipse([xx - size * 0.6, y - size * 0.6, xx + size * 0.6, y + size * 0.6], fill=(255, 245, 205))
                     paste_emoji(fr, e, xx, y, size)
                     if on:
-                        label(d, str(k + 1), xx, y - size * 0.7, 26)
+                        label(d, str(marks[k][1]), xx, y - size * 0.7, 26)
             if tt >= t_expr:
                 self.expr_tiles(d, toks, 590, tt, starts, size=104,
                                 hidden=4 if story else None, ok=(not story) or tt >= t_rev)
@@ -1388,18 +1417,20 @@ class MathLesson(M.Lesson):
         y, x0, x1 = self.LINE_Y, self.line_x(0, mx), self.line_x(mx, mx)
         xe = x0 + (x1 - x0) * grow
         d.line([x0, y, xe, y], fill=(90, 110, 160), width=9)
+        big = mx > 10   # 20 хүртэлх хэрчим: тоо жижиг, давхцахгүй
+        tw, fs = (52, 34) if big else (78, 50)
         for v in range(mx + 1):
             x = self.line_x(v, mx)
             if x > xe + 1:
                 break
             d.line([x, y - 20, x, y + 20], fill=(90, 110, 160), width=7)
             if q == v:
-                draw_tile(d, "?", x, y + 78, 78, 82, text_size=52, fill=(255, 246, 205), color=(235, 70, 70))
+                draw_tile(d, "?", x, y + 78, tw, 82, text_size=fs + 2, fill=(255, 246, 205), color=(235, 70, 70))
             elif shown(v):
                 if hl == v:
-                    draw_tile(d, str(v), x, y + 78, 78, 82, text_size=50, fill=hl_fill)
+                    draw_tile(d, str(v), x, y + 78, tw, 82, text_size=fs, fill=hl_fill)
                 else:
-                    draw_word(d, str(v), x, y + 78, 50, ref="0")
+                    draw_word(d, str(v), x, y + 78, fs, ref="0")
 
     def hop_xy(self, tt, path, times, mx, size):
         """Үсрэгчийн байрлал: path - очих тоонууд, times - path[1:]-ийн үсрэлт эхлэх мөч."""

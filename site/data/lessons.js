@@ -57,7 +57,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -120,7 +130,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -185,7 +205,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -252,7 +282,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -321,7 +361,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -481,7 +531,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -672,7 +732,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -854,7 +924,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -931,7 +1011,7 @@ window.LESSONS = [
      "10"
     ],
     "h": 4,
-    "emoji": "⭐",
+    "emoji": "",
     "a": "audio/9336a21d1fed1e53.mp3"
    },
    {
@@ -943,7 +1023,7 @@ window.LESSONS = [
      "10"
     ],
     "h": 4,
-    "emoji": "🐥",
+    "emoji": "",
     "a": "audio/253cc56c3709261f.mp3"
    },
    {
@@ -1003,7 +1083,7 @@ window.LESSONS = [
      "10"
     ],
     "h": 4,
-    "emoji": "⭐",
+    "emoji": "",
     "a": "audio/ca17c630c17a33b6.mp3"
    },
    {
@@ -1046,7 +1126,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -1228,7 +1318,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -1305,7 +1405,7 @@ window.LESSONS = [
      "5"
     ],
     "h": 4,
-    "emoji": "⭐",
+    "emoji": "",
     "a": "audio/06366fcc8d233fb9.mp3"
    },
    {
@@ -1365,7 +1465,7 @@ window.LESSONS = [
      "6"
     ],
     "h": 4,
-    "emoji": "⭐",
+    "emoji": "",
     "a": "audio/ec47754a0bfc05fc.mp3"
    },
    {
@@ -1401,7 +1501,7 @@ window.LESSONS = [
      "0"
     ],
     "h": 4,
-    "emoji": "🍪",
+    "emoji": "",
     "a": "audio/e0d1a25442b69488.mp3"
    }
   ],
@@ -1420,7 +1520,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -1507,7 +1617,7 @@ window.LESSONS = [
      "6"
     ],
     "h": 4,
-    "emoji": "🍪",
+    "emoji": "",
     "a": "audio/ec47754a0bfc05fc.mp3"
    },
    {
@@ -1594,7 +1704,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -1933,7 +2053,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "ord_audio": [
    "",
@@ -2276,7 +2406,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -2502,7 +2642,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -2704,7 +2854,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -2957,7 +3117,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -3227,7 +3397,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -3455,7 +3635,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -3777,7 +3967,17 @@ window.LESSONS = [
    "audio/ce0e43c3dca29a85.mp3",
    "audio/bb58e42f8b59e820.mp3",
    "audio/50e00a29a2e4b25f.mp3",
-   "audio/4ed423d7a7ff7204.mp3"
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
   ],
   "q_audio": "audio/a5c7f4decf589ed4.mp3",
   "cmp_audio": {
@@ -3786,7 +3986,274 @@ window.LESSONS = [
    "=": "audio/8347b987d02ee978.mp3"
   },
   "poster": "img/1-math-hicheel_20.png",
-  "added": 1796898869
+  "added": 1796898932
+ },
+ {
+  "id": "1-math-hicheel_21",
+  "subject": "math",
+  "type": "math",
+  "grade": 1,
+  "number": 21,
+  "title": "Тоолж сурцгаая!",
+  "youtube_id": "Uxz8n3WT8r4",
+  "video": "",
+  "glyph": "12+3",
+  "chips": [
+   "12",
+   "+",
+   "−",
+   "20"
+  ],
+  "new_chips": [],
+  "topic": "20 хүртэлх тоог нэмэх, хасах",
+  "nums": [],
+  "problems": [
+   {
+    "t": [
+     "12",
+     "→",
+     "10",
+     "ба",
+     "2"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/81ef42dab4bc92f5.mp3"
+   },
+   {
+    "t": [
+     "15",
+     "→",
+     "10",
+     "ба",
+     "5"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/110ae55e4fe8ab35.mp3"
+   },
+   {
+    "t": [
+     "12",
+     "+",
+     "3",
+     "=",
+     "15"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/0e989a61dec796d5.mp3"
+   },
+   {
+    "t": [
+     "14",
+     "+",
+     "4",
+     "=",
+     "18"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/d462a80047d79f2e.mp3"
+   },
+   {
+    "t": [
+     "15",
+     "−",
+     "3",
+     "=",
+     "12"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/8e4ae057e59e08bd.mp3"
+   },
+   {
+    "t": [
+     "17",
+     "−",
+     "4",
+     "=",
+     "13"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/b7df03991b46f7ee.mp3"
+   },
+   {
+    "line": true,
+    "at": 13,
+    "t": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "h": 17,
+    "jump": 4,
+    "emoji": "🐸",
+    "a": "audio/439f4e016856eda7.mp3"
+   },
+   {
+    "line": true,
+    "at": 18,
+    "t": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "h": 13,
+    "jump": -5,
+    "emoji": "🐰",
+    "a": "audio/7876799ec3293c37.mp3"
+   },
+   {
+    "t": [
+     "11",
+     "+",
+     "5",
+     "=",
+     "16"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/0bf6089d1453df6f.mp3"
+   },
+   {
+    "t": [
+     "13",
+     "+",
+     "4",
+     "=",
+     "17"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/439f4e016856eda7.mp3"
+   },
+   {
+    "t": [
+     "10",
+     "+",
+     "7",
+     "=",
+     "17"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/06a0b0a90d6cf9be.mp3"
+   },
+   {
+    "t": [
+     "16",
+     "−",
+     "4",
+     "=",
+     "12"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/69cfbac39eb9dc57.mp3"
+   },
+   {
+    "t": [
+     "19",
+     "−",
+     "6",
+     "=",
+     "13"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/7c16e00150a8b778.mp3"
+   },
+   {
+    "t": [
+     "18",
+     "−",
+     "8",
+     "=",
+     "10"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/13127f991e1ce4af.mp3"
+   },
+   {
+    "t": [
+     "12",
+     "+",
+     "7",
+     "=",
+     "19"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/3970e826e3843e97.mp3"
+   },
+   {
+    "t": [
+     "17",
+     "−",
+     "5",
+     "=",
+     "12"
+    ],
+    "h": 4,
+    "emoji": "",
+    "a": "audio/e6c05bdfbbd6df8e.mp3"
+   }
+  ],
+  "game": {
+   "kind": "mix",
+   "max": 19
+  },
+  "num_audio": [
+   "audio/a561a76400c1e96d.mp3",
+   "audio/39fd9a6d8d631106.mp3",
+   "audio/b3ce657f9ca4ad9b.mp3",
+   "audio/2cd6539cff19d368.mp3",
+   "audio/2b01aaf591d818d6.mp3",
+   "audio/e50f7a89deee9f87.mp3",
+   "audio/2cacd7b096b4b680.mp3",
+   "audio/ce0e43c3dca29a85.mp3",
+   "audio/bb58e42f8b59e820.mp3",
+   "audio/50e00a29a2e4b25f.mp3",
+   "audio/4ed423d7a7ff7204.mp3",
+   "audio/d928e3f3a22f697e.mp3",
+   "audio/ac5359eb709ef040.mp3",
+   "audio/21587aa5ec74d5af.mp3",
+   "audio/fdccc63df171be25.mp3",
+   "audio/a7d623b06945255a.mp3",
+   "audio/8e3b6f8e7e92efc1.mp3",
+   "audio/d6ff2a8bbc4aff3b.mp3",
+   "audio/76c0d595ff4f11d0.mp3",
+   "audio/8cb1f99cbd1c4838.mp3",
+   "audio/19a157974c10adc0.mp3"
+  ],
+  "q_audio": "audio/a5c7f4decf589ed4.mp3",
+  "cmp_audio": {
+   "<": "audio/012767f502862de4.mp3",
+   ">": "audio/31ec662d2b3f2c6a.mp3",
+   "=": "audio/8347b987d02ee978.mp3"
+  },
+  "poster": "img/1-math-hicheel_21.png",
+  "added": 1796900699
  },
  {
   "id": "hicheel_01",
@@ -10979,6 +11446,6 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_21.png",
-  "added": 1796898918
+  "added": 1796898932
  }
 ];

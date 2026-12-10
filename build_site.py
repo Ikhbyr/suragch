@@ -120,7 +120,8 @@ def math_data(cfg, R, N):
                 for a, b in pairs:
                     problems.append({"t": [str(n), "→", str(a), "ба", str(b)],
                                      "h": 2 if ty == "bondq" and it.get("hide") == "a" else 4,
-                                     "emoji": it.get("emoji", ""), "a": N(f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
+                                     "emoji": "",   # «ба» үгтэй тул утсанд нэг мөрөнд багтаана
+                                     "a": N(f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
                 continue
             if ty == "term":   # илэрхийлэл, утга: энгийн бодлого шиг
                 ty = "expr"
@@ -144,7 +145,7 @@ def math_data(cfg, R, N):
                                  "a": N(expr_sentence(a, "<", b))})
             elif ty == "split":
                 n, a, b = it["n"], it["a"], it["b"]
-                problems.append({"t": [str(n), "→", str(a), "ба", str(b)], "h": 4, "emoji": e,
+                problems.append({"t": [str(n), "→", str(a), "ба", str(b)], "h": 4, "emoji": "",   # утсанд нэг мөрөнд
                                  "a": N(it.get("say") or f"{M.cap(NOM[n])} бол {NOM[a]} ба {NOM[b]}.")})
     if "ordinal" in kinds:
         game = "ordinal"

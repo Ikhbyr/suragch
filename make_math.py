@@ -35,6 +35,9 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   twostep   {e: "2+3+1"}                   гурван тоотой илэрхийллийг дарааллаар бодно: эхлээд 2+3=5, дараа нь 5+1=6
   chain     {e, emoji, obj, says?}         зургаар: зүйлс нэмэгдэж, хасагдаж, эцэст нь тоолно
   jumps     {start, steps: [3, -1], emoji} тоон хэрчмээр гурван тоотой илэрхийлэл: хоёр шат үсрэлт
+  expr      {e: "3+?=5"}                   нуугдсан тоо: асуултыг уншиж, "?"-г олно ("?+2=5", "7-?=4" ч болно)
+  fill      {a, c, op?, emoji, obj, says?} зургаар нуугдсан тоо: "+" бол a-аас цааш тоолж c болгоно, "−" бол c үлдтэл авна
+  hopto     {start, end, emoji}            тоон хэрчим: start-аас end хүртэл хэдэн удаа үсрэх вэ?
 """
 import math
 import random
@@ -120,6 +123,33 @@ def chain_read(nums, ops):
 
 def chain_sentence(nums, ops):
     return f"{cap(chain_read(nums, ops))} тэнцүү {NOM[chain_vals(nums, ops)[-1]]}."
+
+
+def parse_missing(e):
+    """"3+?=5" -> (3, "+", 2, 5, 2): a, op, b, c ба нуугдсан хавтангийн индекс (0, 2, 4)."""
+    left, right = e.replace(" ", "").replace("-", "−").split("=")
+    op = "+" if "+" in left else "−"
+    x, y = left.split(op)
+    hidden = [x, op, y, "=", right].index("?")
+    a, b, c = (None if v == "?" else int(v) for v in (x, y, right))
+    if a is None:
+        a = c - b if op == "+" else c + b
+    elif b is None:
+        b = c - a if op == "+" else a - c
+    else:
+        c = a + b if op == "+" else a - b
+    return a, op, b, c, hidden
+
+
+def missing_question(a, op, b, c, hidden):
+    """"Гурав дээр хэдийг нэмбэл тав болох вэ?" """
+    if hidden == 4:
+        return f"{cap(NOM[a])} {OPS[op]} {NOM[b]} хэд вэ?"
+    if op == "+":
+        return (f"{cap(NOM[a])} дээр хэдийг нэмбэл {NOM[c]} болох вэ?" if hidden == 2 else
+                f"Хэд дээр {ACC[b]} нэмбэл {NOM[c]} болох вэ?")
+    return (f"{cap(ABL[a])} хэдийг хасвал {NOM[c]} болох вэ?" if hidden == 2 else
+            f"Хэдээс {ACC[b]} хасвал {NOM[c]} болох вэ?")
 
 
 def cmp_sign(a, b):
@@ -693,23 +723,29 @@ class MathLesson(M.Lesson):
 
     def expr(self, it, idx, total):
         tl = self.tl
-        if it.get("e"):
+        miss = "?" in it.get("e", "")
+        if miss:
+            a, op, b, c, hidden = parse_missing(it["e"])
+            toks, sen = [str(a), op, str(b), "=", str(c)], expr_sentence(a, op, b, c)
+        elif it.get("e"):
             nums, ops = parse_chain(it["e"])
-            a, op, b = nums[0], "+", 0
-        else:
-            a, op, b = it["a"], it["op"], it["b"]
-        if it.get("e"):
             toks = chain_toks(nums, ops) + ["=", str(chain_vals(nums, ops)[-1])]
             hidden, sen = len(toks) - 1, chain_sentence(nums, ops)
-        elif op in "<>=":
-            toks, hidden = [str(a), cmp_sign(a, b), str(b)], 1
-            sen = expr_sentence(a, "<", b)
         else:
-            c = a + b if op == "+" else a - b
-            toks, hidden = [str(a), op, str(b), "=", str(c)], 4
-            sen = expr_sentence(a, op, b, c)
+            a, op, b = it["a"], it["op"], it["b"]
+            if op in "<>=":
+                toks, hidden = [str(a), cmp_sign(a, b), str(b)], 1
+                sen = expr_sentence(a, "<", b)
+            else:
+                c = a + b if op == "+" else a - b
+                toks, hidden = [str(a), op, str(b), "=", str(c)], 4
+                sen = expr_sentence(a, op, b, c)
         tl.sound(0.05, SFX_POP)
         t0 = 0.8
+        if miss:   # нуугдсан тоо: асуултыг уншиж өгнө
+            qa = self.say(missing_question(a, op, b, c, hidden))
+            tl.sound(0.5, qa)
+            t0 = 0.5 + dur(qa) + 0.3
         think = it.get("think", 5 if it.get("e") else 3)   # гурван тоотой бол удаан бодно
         for k in range(think):
             tl.sound(t0 + k, SFX_TICK)
@@ -998,6 +1034,139 @@ class MathLesson(M.Lesson):
             paste_emoji(fr, it["emoji"], x, y, 100 * pop(tt, 0.1))
             if ok:
                 paste_emoji(fr, "⭐", x + 60, y - 60, 70 * pop(tt, t_rev))
+            self.countdown(d, tt, t0)
+            self.progress(d, idx, total, ok)
+        tl.add(length, draw)
+
+    # -- нуугдсан тоо ---------------------------------------------------
+    def fill(self, it):
+        """Зургаар нуугдсан тоог олно. "+": a зүйл ба хоосон нүднүүд, a-аас цааш тоолж c болгоно.
+        "−": a зүйлээс c үлдтэл нэг нэгээр нь авч тоолно. Илэрхийлэл "a op ? = c"."""
+        tl, a, c = self.tl, it["a"], it["c"]
+        add = it.get("op", "+") == "+"
+        k = c - a if add else a - c
+        e, obj = it.get("emoji", "🍎"), it.get("obj", "")
+        says = it.get("says") or []
+        n = max(a, c)
+        size = 92 if n <= 5 else 78
+        pos = obj_grid(n, W / 2, 270, size, gap=0.45)
+        toks = [str(a), "+" if add else "−", str(k), "=", str(c)]
+        texts = ([f"{cap(ATTR[a])} {obj} байна. {cap(NOM[c])} болгоё.", f"Хэдийг нэмэх вэ? {cap(ABL[a])} цааш тоолъё.",
+                  f"{cap(ATTR[k])} {obj} нэмэгдлээ."] if add else
+                 [f"{cap(ATTR[a])} {obj} байна. {cap(ACC[c])} нь үлдээе.", "Хэдийг нь авах вэ? Тоолж авъя.",
+                  f"{cap(ATTR[k])} {obj} авлаа."])
+        texts = [says[j] if j < len(says) and says[j] else txt for j, txt in enumerate(texts)]
+        tl.sound(0.05, SFX_POP)
+        s1 = self.say(texts[0])
+        t1 = 0.5
+        tl.sound(t1, s1)
+        t_ex = t1 + dur(s1) + 0.2
+        starts = [t_ex + i * 0.12 for i in range(5)]
+        for st in starts:
+            tl.sound(st, SFX_POP)
+        s2 = self.say(texts[1])
+        t2 = t_ex + 0.9
+        tl.sound(t2, s2)
+        t = t2 + dur(s2) + 0.4
+        steps = []
+        for j in range(k):
+            cl = self.num(a + 1 + j if add else j + 1)
+            tl.sound(t, SFX_POP if add else SFX_WHOOSH)
+            tl.sound(t + 0.1, cl)
+            steps.append(t)
+            t += 0.1 + dur(cl) + 0.3
+        t3 = t + 0.2
+        s3 = self.say(texts[2])
+        tl.sound(t3, SFX_DING)
+        tl.sound(t3 + 0.1, s3)
+        t4 = t3 + 0.1 + dur(s3) + 0.3
+        sen = self.say(expr_sentence(a, "+" if add else "−", k, c))
+        tl.sound(t4, sen)
+        t = t4 + dur(sen)
+        length = t + 1.7 + self.extra
+
+        def draw(fr, d, tt):
+            for i, (x, y) in enumerate(pos):
+                if add:
+                    if i < a:
+                        paste_emoji(fr, e, x, y, size * pop(tt, t1 - 0.3 + i * 0.05))
+                        continue
+                    j = i - a
+                    r = size * 0.55
+                    if tt < steps[j]:   # хоосон нүд
+                        sc = pop(tt, t1 + 0.2 + j * 0.05)
+                        if sc > 0.02:
+                            d.ellipse([x - r * sc, y - r * sc, x + r * sc, y + r * sc], outline=C_GHOST, width=6)
+                        continue
+                    d.ellipse([x - size * 0.6, y - size * 0.6, x + size * 0.6, y + size * 0.6], fill=(220, 245, 215))
+                    paste_emoji(fr, e, x, y, size * pop(tt, steps[j]))
+                    label(d, str(a + 1 + j), x, y - size * 0.72, 28)
+                else:
+                    j = a - 1 - i   # төгсгөлөөс нь авна
+                    if i < c or tt < steps[j]:
+                        paste_emoji(fr, e, x, y, size * pop(tt, t1 - 0.3 + i * 0.05))
+                        continue
+                    p = ease_in_out(clamp((tt - steps[j]) / 0.9))
+                    r = size * 0.5
+                    d.ellipse([x - r, y - r, x + r, y + r], outline=C_GHOST, width=5)
+                    if p < 1:
+                        paste_emoji(fr, e, x + 700 * p ** 2, y - 260 * p, size * (1 - 0.3 * p))
+                    label(d, str(j + 1), x, y, 30)
+            if tt >= t_ex:
+                self.expr_tiles(d, toks, 590, tt, starts, size=104, hidden=2, ok=tt >= t3)
+            if tt >= t3:
+                paste_emoji(fr, "⭐", self.expr_layout(toks, 104)[2][0] + 60, 530, 64 * pop(tt, t3))
+            draw_your_turn(fr, tt, t + 0.1, length)
+        tl.add(length, draw)
+
+    def hopto(self, it, idx, total):
+        """Тоон хэрчим: start-аас end хүртэл хэдэн удаа үсрэх вэ? Үсрэлтийг тоолно."""
+        tl, st, en, mx = self.tl, it["start"], it["end"], it.get("max", 10)
+        k, add = abs(en - st), en > st
+        op = "+" if add else "−"
+        toks = [str(st), op, str(k), "=", str(en)]
+        q = self.say(f"{cap(ABL[st])} {NOM[en]} хүртэл хэдэн удаа үсрэх вэ?")
+        tl.sound(0.05, SFX_POP)
+        tl.sound(0.5, q)
+        t0 = 0.5 + dur(q) + 0.3
+        for j in range(3):
+            tl.sound(t0 + j, SFX_TICK)
+        t = t0 + 3.2
+        path, hops = [st], []
+        for j in range(k):
+            path.append(path[-1] + (1 if add else -1))
+            cl = self.num(j + 1)
+            tl.sound(t, SFX_POP)
+            tl.sound(t + 0.15, cl)
+            hops.append(t)
+            t += max(0.7, 0.15 + dur(cl) + 0.2)
+        t_rev = t + 0.2
+        s = self.say(f"{cap(ATTR[k])} удаа үсэрлээ.")
+        tl.sound(t_rev, SFX_DING)
+        tl.sound(t_rev + 0.1, s)
+        t4 = t_rev + 0.1 + dur(s) + 0.3
+        sen = self.say(expr_sentence(st, op, k, en))
+        tl.sound(t4, sen)
+        length = t4 + dur(sen) + 1.4 + self.extra / 2
+
+        def draw(fr, d, tt):
+            ok = tt >= t_rev
+            done = sum(1 for h in hops if tt >= h + 0.35)
+            self.draw_line(d, mx, lambda v: True, hl=en, hl_fill=C_OK if done == k else (255, 214, 80))
+            for i, h in enumerate(hops):
+                if tt >= h + 0.3:
+                    x0, x1 = sorted((self.line_x(path[i], mx), self.line_x(path[i + 1], mx)))
+                    d.arc([x0, self.LINE_Y - 62, x1, self.LINE_Y + 18], 180, 360, fill=(255, 138, 60), width=6)
+                    sc = pop(tt, h + 0.3)
+                    r = 26 * sc
+                    xm, ym = (x0 + x1) / 2, self.LINE_Y - 170
+                    d.ellipse([xm - r, ym - r, xm + r, ym + r], fill=(255, 138, 60))
+                    draw_text_center(d, str(i + 1), xm, ym, 34 * sc, C_WHITE)
+            self.expr_tiles(d, toks, 140, tt, [0.1 + i * 0.08 for i in range(5)], size=96, hidden=2, ok=ok)
+            x, y = self.hop_xy(tt, path, hops, mx, 100)
+            paste_emoji(fr, it["emoji"], x, y, 100 * pop(tt, 0.1))
+            if ok:   # одыг хариу тоон дээр: үсрэлтийн тоог дарахгүй
+                paste_emoji(fr, "⭐", self.line_x(en, mx) + 42, self.LINE_Y + 40, 56 * pop(tt, t_rev))
             self.countdown(d, tt, t0)
             self.progress(d, idx, total, ok)
         tl.add(length, draw)
@@ -1597,7 +1766,7 @@ class MathLesson(M.Lesson):
         for sec in self.cfg["sections"]:
             self.section(sec)
             items = sec["items"]
-            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "jumps", "neighbor", "bondq")
+            quizzes = [it for it in items if it["type"] in ("howmany", "missing", "expr", "which", "find", "online", "jumpto", "jump", "jumps", "hopto", "neighbor", "bondq")
                        or (it["type"] in ("add", "sub") and it.get("story"))
                        or (it["type"] == "split" and it.get("quiz"))]
             qi = 0

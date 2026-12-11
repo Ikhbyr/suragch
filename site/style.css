@@ -333,6 +333,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ob { display: inline-block; border-radius: 50%; transition: transform .15s, background-color .15s; }
 .ob.on { background: #fff1b8; transform: scale(1.18); }
 .ob.gone { opacity: .25; filter: grayscale(1); }
+.ob.ghost { position: relative; visibility: hidden; }
+.ob.ghost::after { content: ""; position: absolute; inset: 6%; border: 3px dashed #b8bfd3; border-radius: 50%; visibility: visible; }
 
 .prob-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
 .prob { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 16px 18px; min-height: 104px; }

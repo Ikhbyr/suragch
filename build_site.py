@@ -26,11 +26,26 @@ SITE = os.path.join(ROOT, "site")
 def math_data(cfg, R, N):
     """Математикийн хичээл: тооны карт, бодлого, тоглоомын тохиргоо."""
     from make_math import (NOM, ATTR, GEN, ORD, ORDT, expr_sentence, cmp_sign, parse_chain, chain_vals,
-                           chain_toks, chain_sentence)
+                           chain_toks, chain_sentence, parse_missing)
     nums, problems, maxn, kinds = [], [], 0, set()
     for sec in cfg["sections"]:
         for it in sec["items"]:
             ty = it["type"]
+            if "?" in it.get("e", "") or ty in ("fill", "hopto"):   # нуугдсан тоо: "3 + ? = 5"
+                if ty == "fill":
+                    add = it.get("op", "+") == "+"
+                    a, op, c, h = it["a"], "+" if add else "−", it["c"], 2
+                    b = abs(c - a)
+                elif ty == "hopto":
+                    a, c, h = it["start"], it["end"], 2
+                    op, b = "+" if c > a else "−", abs(c - a)
+                else:
+                    a, op, b, c, h = parse_missing(it["e"])
+                kinds.add("missing")
+                maxn = max(maxn, a, b, c)
+                problems.append({"t": [str(a), op, str(b), "=", str(c)], "h": h, "emoji": "",   # утсанд нэг мөрөнд
+                                 "a": N(expr_sentence(a, op, b, c))})
+                continue
             if it.get("e") or ty == "jumps":   # гурван тоотой илэрхийлэл: тоглоом нь нэмэх/хасах холимог
                 if ty == "jumps":
                     nm, op = [it["start"]] + [abs(k) for k in it["steps"]], ["+" if k > 0 else "−" for k in it["steps"]]
@@ -139,6 +154,8 @@ def math_data(cfg, R, N):
         game = "split"
     elif "line" in kinds:
         game = "line"
+    elif "missing" in kinds:
+        game = "missing"
     elif {"add", "sub"} <= kinds or ("compare" in kinds and ({"add", "sub"} & kinds)):
         game = "mix"
     elif "add" in kinds:

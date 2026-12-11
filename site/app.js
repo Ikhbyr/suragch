@@ -702,7 +702,7 @@
     const max = l.game.max;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const TITLE = { count: "Хэд байна?", add: "Нэмж бодоорой", sub: "Хасаж бодоорой", compare: "Тэмдгээ ол",
-                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
+                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", missing: "Нуугдсан тоог ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
     let round = 0, score = 0, missed = false;
 
     function numOpts(ans, lo, hi) {
@@ -750,6 +750,16 @@
         return { pic: objs(e, a), q: tokHtml([String(a), "−", String(b), "=", String(c)], 4), ans: String(c),
                  opts: numOpts(c, 0, max), strike: b };
       }
+      if (kind === "missing") {   // 2 + ? = 5: хоосон нүдийг тоолно; 5 − ? = 2: авсныг тоолно
+        if (Math.random() < 0.5) {
+          const c = rnd(2, max), a = rnd(1, c - 1), b = c - a;
+          return { pic: objs(e, c), q: tokHtml([String(a), "+", String(b), "=", String(c)], 2), ans: String(b),
+                   opts: numOpts(b, 1, max), ghost: b };
+        }
+        const a = rnd(2, max), b = rnd(1, a - 1), c = a - b;
+        return { pic: objs(e, a), q: tokHtml([String(a), "−", String(b), "=", String(c)], 2), ans: String(b),
+                 opts: numOpts(b, 1, max), strike: b };
+      }
       if (kind === "compare") {
         const a = rnd(1, max), b = Math.random() < 0.25 ? a : rnd(1, max);
         const sgn = a < b ? "<" : a > b ? ">" : "=";
@@ -776,6 +786,7 @@
         </div>
       </div>`;
       if (g.strike) $$(".pic .ob", p).slice(-g.strike).forEach((o) => o.classList.add("gone"));
+      if (g.ghost) $$(".pic .ob", p).slice(-g.ghost).forEach((o) => o.classList.add("ghost"));
       if (g.audio) playSeq([{ a: g.audio }]);
       $$(".choice", p).forEach((b) => b.addEventListener("click", () => {
         if (b.dataset.v === g.ans) {
@@ -784,6 +795,7 @@
           $(".score", p).textContent = stars();
           const q = $(".expr .q", p);
           if (q) { q.classList.remove("q"); q.classList.add("ok"); q.innerHTML = g.sym ? esc(g.ans) : colorize(g.ans); }
+          $$(".pic .ob.ghost", p).forEach((o) => o.classList.remove("ghost"));
           sfxRight();
           $$(".choice", p).forEach((x) => { x.disabled = true; });
           setTimeout(() => playSeq([{ a: g.say || (g.sym ? l.cmp_audio[g.ans] : l.num_audio[Number(g.ans)]) }]), 300);

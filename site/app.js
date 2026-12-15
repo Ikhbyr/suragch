@@ -702,7 +702,7 @@
     const max = l.game.max;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const TITLE = { count: "Хэд байна?", add: "Нэмж бодоорой", sub: "Хасаж бодоорой", compare: "Тэмдгээ ол",
-                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", missing: "Нуугдсан тоог ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
+                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", addx: "Арав болгоод нэм", missing: "Нуугдсан тоог ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
     let round = 0, score = 0, missed = false;
 
     function numOpts(ans, lo, hi) {
@@ -717,6 +717,11 @@
       const big = max > 10;   // 20 хүртэл: арав ба хэд, аравт шилжихгүй
       if (kind === "mix") kind = big ? ["add", "sub"][rnd(0, 1)] : ["add", "sub", "compare"][rnd(0, 2)];
       const e = EMO[rnd(0, EMO.length - 1)];
+      if (kind === "addx") {   // аравт шилжиж нэмэх: 8 + 5
+        const a = rnd(2, 9), b = rnd(11 - a, 9), c = a + b;
+        return { pic: `${objs(e, a, " f5")}<span class="op">+</span>${objs(e, b, " f5")}`,
+                 q: tokHtml([String(a), "+", String(b), "=", String(c)], 4), ans: String(c), opts: numOpts(c, 10, 18) };
+      }
       if (big && kind === "add") {
         const x = rnd(0, 8), a = 10 + x, b = rnd(1, 9 - x), c = a + b;
         return { pic: `${objs(e, a, " f5")}<span class="op">+</span>${objs(e, b, " f5")}`,
@@ -744,8 +749,9 @@
         return { pic: lineHtml(t, n, n, ["🐸", "🐰", "🦘"][rnd(0, 2)]), q: "", ans: String(n), opts: numOpts(n, 0, 10) };
       }
       if (kind === "neighbor") {
-        const n = rnd(1, 9), h = rnd(0, 2), a = n - 1 + h;
-        return { pic: objs("🏠", 3), q: tokHtml([n - 1, n, n + 1].map(String), h), ans: String(a), opts: numOpts(a, 0, 10) };
+        const n = big ? rnd(11, max - 1) : rnd(1, 9), h = rnd(0, 2), a = n - 1 + h;
+        return { pic: objs("🏠", 3), q: tokHtml([n - 1, n, n + 1].map(String), h), ans: String(a),
+                 opts: numOpts(a, big ? 10 : 0, big ? max : 10) };
       }
       if (kind === "count") {
         const n = rnd(1, max);

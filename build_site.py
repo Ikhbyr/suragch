@@ -23,6 +23,12 @@ import make_lesson as M  # noqa: E402
 SITE = os.path.join(ROOT, "site")
 
 
+def line_window(vals, mx):
+    """Тоон хэрчмийн 11 цэгтэй цонх: 10 хүртэл бол 0-10, 20 хүртэл бол хэрэгтэй хэсэг (жишээ нь 9-19)."""
+    lo = 0 if mx <= 10 else max(0, min(min(vals) - 1, mx - 10))
+    return lo, [str(v) for v in range(lo, lo + 11)]
+
+
 def math_data(cfg, R, N):
     """Математикийн хичээл: тооны карт, бодлого, тоглоомын тохиргоо."""
     from make_math import (NOM, ATTR, GEN, ORD, ORDT, expr_sentence, cmp_sign, parse_chain, chain_vals,
@@ -83,7 +89,7 @@ def math_data(cfg, R, N):
                 continue
             if ty in ("neighbors", "neighbor"):   # хөрш тоо
                 kinds.add("neighbor")
-                n, maxn = it["n"], 10
+                n, maxn = it["n"], max(maxn, 10)
                 if ty == "neighbors":
                     nums.append({"n": n, "word": f"{NOM[n - 1]}, {NOM[n]}, {NOM[n + 1]}", "emoji": it["who"][1],
                                  "sa": N(f"{M.cap(GEN[n])} бага хөрш нь {NOM[n - 1]}."),
@@ -98,18 +104,20 @@ def math_data(cfg, R, N):
                     kinds.add("add" if it["steps"] > 0 else "sub")
                 else:
                     kinds.add("line")
-                maxn = 10
+                maxn = max(maxn, it.get("max", 10))
                 if ty == "line" and not nums:
                     nums += [{"n": n, "word": NOM[n], "emoji": it.get("emoji", "🐸") if n else "", "sa": ""} for n in range(11)]
                 elif ty in ("online", "jumpto"):
                     n = it["n"]
-                    problems.append({"line": True, "at": n if ty == "online" else None, "t": [str(v) for v in range(11)],
-                                     "h": n, "emoji": it["emoji"] if ty == "online" else "", "a": R(M.cap(NOM[n]) + ".")})
+                    lo, t = line_window([n], it.get("max", 10))
+                    problems.append({"line": True, "at": n - lo if ty == "online" else None, "t": t,
+                                     "h": n - lo, "emoji": it["emoji"] if ty == "online" else "", "a": R(M.cap(NOM[n]) + ".")})
                 elif ty == "jump":
                     st, k = it["start"], it["steps"]
                     ans = (N(expr_sentence(st, "+" if k > 0 else "−", abs(k), st + k)) if it.get("expr")
                            else R(M.cap(NOM[st + k]) + "."))
-                    problems.append({"line": True, "at": st, "t": [str(v) for v in range(11)], "h": st + k,
+                    lo, t = line_window([st, st + k], it.get("max", 10))
+                    problems.append({"line": True, "at": st - lo, "t": t, "h": st + k - lo,
                                      "jump": k, "emoji": it["emoji"], "a": ans})
                 continue
             if ty in ("bond", "bondq"):   # тооны бүтэц: тооны байшин
@@ -125,6 +133,8 @@ def math_data(cfg, R, N):
                 continue
             if ty == "term":   # илэрхийлэл, утга: энгийн бодлого шиг
                 ty = "expr"
+            if ty == "tenfill":   # аравт шилжиж нэмэх: энгийн нэмэх бодлого
+                ty = "add"
             kinds.add(ty if ty != "expr" else ("compare" if it["op"] in "<>=" else "sub" if it["op"] != "+" else "add"))
             for k in ("n", "a", "b", "to", "from"):
                 if isinstance(it.get(k), int):
@@ -173,7 +183,7 @@ def math_data(cfg, R, N):
     return {
         "chips": [str(c) for c in cfg["chips"]], "new_chips": [str(c) for c in cfg.get("new_chips", [])],
         "topic": cfg["topic"], "nums": nums, "problems": problems,
-        "game": {"kind": game, "max": max(3, min(20, maxn))},
+        "game": {"kind": cfg.get("game", game), "max": max(3, min(20, cfg.get("game_max", maxn)))},
         "num_audio": [R(M.cap(w) + ".") for w in NOM],
         **({"ord_audio": [R(M.cap(w) + ".") if w else "" for w in ORD], "ord_q_audio": N("Хэд дэх вэ?")}
            if "ordinal" in kinds else {}),

@@ -40,6 +40,7 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   expr      {e: "3+?=5"}                   нуугдсан тоо: асуултыг уншиж, "?"-г олно ("?+2=5", "7-?=4" ч болно)
   fill      {a, c, op?, emoji, obj, says?} зургаар нуугдсан тоо: "+" бол a-аас цааш тоолж c болгоно, "−" бол c үлдтэл авна
   hopto     {start, end, emoji}            тоон хэрчим: start-аас end хүртэл хэдэн удаа үсрэх вэ?
+  tenfill  {a, b, emoji, obj, say1?}    аравт шилжиж нэмэх: аравтын хүрээг дүүргээд үлдсэнийг нэмнэ (8 + 5 = 8 + 2 + 3)
 """
 import math
 import random
@@ -1201,6 +1202,96 @@ class MathLesson(M.Lesson):
         tl.add(length, draw)
 
     # -- дэс дугаар -----------------------------------------------------
+    def tenfill(self, it):
+        """Аравт шилжиж нэмэх: эхлээд a-г арав болгоно (10 − a-г аравтын хүрээнд зөөнө), дараа нь үлдсэнийг нэмнэ.
+        8 + 5: 8 дээр 2 нэмбэл арав, 3 үлдэнэ, арав нэмэх гурав тэнцүү арван гурав."""
+        tl, a, b = self.tl, it["a"], it["b"]
+        e, obj = it.get("emoji", "🍎"), it.get("obj", "")
+        r, c = 10 - a, a + b
+        k = b - r
+        cell, size = 92, 70
+        fx, fy = 400, 250                                    # аравтын хүрээний төв
+        x0, y0, x1, y1 = fx - 2.5 * cell, fy - cell, fx + 2.5 * cell, fy + cell
+        slots = [(x0 + cell * (j % 5 + 0.5), y0 + cell * (j // 5 + 0.5)) for j in range(10)]
+        right = obj_grid(b, 960, fy, size, gap=0.45)
+        toks = [str(a), "+", str(b), "=", str(c)]
+        lay = self.expr_layout(toks, 96)
+        ey = 520
+        tl.sound(0.05, SFX_POP)
+        s1 = self.say(it.get("say1") or f"{cap(ATTR[a])} {obj} байна. Дахиад {ATTR[b]} {obj} нэмье.")
+        t1 = 0.5
+        tl.sound(t1, s1)
+        t_b = t1 + dur(s1) * 0.55
+        t_ex = t1 + dur(s1) + 0.2
+        starts = [t_ex + i * 0.12 for i in range(5)]
+        for st in starts:
+            tl.sound(st, SFX_POP)
+        s2 = self.say(f"Эхлээд арав болгоё. {cap(NOM[a])} дээр {NOM[r]} нэмбэл арав.")
+        t2 = t_ex + 0.9
+        tl.sound(t2, s2)
+        t = t2 + dur(s2) + 0.3
+        moves = []
+        for j in range(r):
+            cl = self.num(a + 1 + j)
+            tl.sound(t, SFX_WHOOSH)
+            tl.sound(t + 0.35, cl)
+            moves.append(t)
+            t += 0.35 + dur(cl) + 0.3
+        t_full = moves[-1] + 0.5
+        t3 = t + 0.1
+        s3 = self.say(f"{cap(ATTR[k])} {obj} үлдлээ. Арав нэмэх {NOM[k]} тэнцүү {NOM[c]}.")
+        tl.sound(t3, SFX_POP)
+        tl.sound(t3 + 0.2, s3)
+        t4 = t3 + 0.2 + dur(s3) + 0.2
+        sen = self.say(expr_sentence(a, "+", b, c))
+        tl.sound(t4, SFX_DING)
+        tl.sound(t4 + 0.15, sen)
+        t = t4 + 0.15 + dur(sen)
+        length = t + 1.7 + self.extra
+
+        def draw(fr, d, tt):
+            sf = pop(tt, 0.05, 0.5)
+            if sf > 0.05:   # аравтын хүрээ: 2 эгнээ, 5 нүд
+                d.rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], 18, fill=C_WHITE,
+                                    outline=C_OK if tt >= t_full else (255, 138, 60), width=6)
+                for j in range(1, 5):
+                    d.line([x0 + j * cell, y0, x0 + j * cell, y1], fill=(235, 214, 190), width=3)
+                d.line([x0, fy, x1, fy], fill=(235, 214, 190), width=3)
+            for j, (x, y) in enumerate(slots[:a]):
+                paste_emoji(fr, e, x, y, size * pop(tt, t1 - 0.3 + j * 0.05))
+            if tt >= t_b:
+                draw_text_center(d, "+", 692, fy, 90 * pop(tt, t_b), C_INK)
+            for j, (x, y) in enumerate(right):
+                if j < r and tt >= moves[j]:   # аравтын хүрээ рүү үсэрнэ
+                    p = ease_in_out(clamp((tt - moves[j]) / 0.5))
+                    tx, ty = slots[a + j]
+                    xx, yy = x + (tx - x) * p, y + (ty - y) * p - 70 * math.sin(p * math.pi)
+                    paste_emoji(fr, e, xx, yy, size)
+                    if p >= 1:
+                        label(d, str(a + 1 + j), tx + size * 0.42, ty - size * 0.42, 22)
+                    continue
+                if j >= r and tt >= t3:   # үлдсэн нь
+                    d.ellipse([x - size * 0.62, y - size * 0.62, x + size * 0.62, y + size * 0.62], fill=(220, 245, 215))
+                paste_emoji(fr, e, x, y, size * pop(tt, t_b + j * 0.06))
+            if tt >= t_full:
+                draw_tile(d, "10", fx, y1 + 58, 96, 72, scale=pop(tt, t_full), text_size=50, fill=C_OK)
+            if tt >= t3:
+                ys = [y for _, y in right[r:]]
+                draw_tile(d, str(k), (min(x for x, _ in right[r:]) + max(x for x, _ in right[r:])) / 2,
+                          max(ys) + size * 1.0, 72, 64, scale=pop(tt, t3), text_size=44, fill=(220, 245, 215))
+            if tt >= t_ex:
+                self.expr_tiles(d, toks, ey, tt, starts, size=96, hidden=4, ok=tt >= t4)
+            bx = lay[2][0]   # b-г r ба k болгож задлана
+            for dx, v, t0 in ((-58, r, t2 + 0.3), (58, k, t3)):
+                if tt >= t0:
+                    s = pop(tt, t0)
+                    d.line([bx, ey + 54, bx + dx * s, 618], fill=(150, 160, 185), width=4)
+                    draw_tile(d, str(v), bx + dx, 652, 62, 56, scale=s, text_size=38, fill=(255, 246, 205))
+            if tt >= t4:
+                paste_emoji(fr, "⭐", lay[4][0] + 62, ey - 58, 64 * pop(tt, t4))
+            draw_your_turn(fr, tt, t + 0.1, length)
+        tl.add(length, draw)
+
     def ordn(self, n):
         return self.read(cap(ORD[n]) + ".")
 

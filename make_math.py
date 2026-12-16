@@ -41,6 +41,7 @@ JSON бүтэц (lessons/1/math/hicheel_01.json):
   fill      {a, c, op?, emoji, obj, says?} зургаар нуугдсан тоо: "+" бол a-аас цааш тоолж c болгоно, "−" бол c үлдтэл авна
   hopto     {start, end, emoji}            тоон хэрчим: start-аас end хүртэл хэдэн удаа үсрэх вэ?
   tenfill  {a, b, emoji, obj, say1?}    аравт шилжиж нэмэх: аравтын хүрээг дүүргээд үлдсэнийг нэмнэ (8 + 5 = 8 + 2 + 3)
+  tentake  {a, b, emoji, obj, say1?}    аравт шилжиж хасах: эхлээд арав хүртэл хасаад, дараа нь үлдсэнийг хасна (13 − 5 = 13 − 3 − 2)
 """
 import math
 import random
@@ -1283,6 +1284,106 @@ class MathLesson(M.Lesson):
                 self.expr_tiles(d, toks, ey, tt, starts, size=96, hidden=4, ok=tt >= t4)
             bx = lay[2][0]   # b-г r ба k болгож задлана
             for dx, v, t0 in ((-58, r, t2 + 0.3), (58, k, t3)):
+                if tt >= t0:
+                    s = pop(tt, t0)
+                    d.line([bx, ey + 54, bx + dx * s, 618], fill=(150, 160, 185), width=4)
+                    draw_tile(d, str(v), bx + dx, 652, 62, 56, scale=s, text_size=38, fill=(255, 246, 205))
+            if tt >= t4:
+                paste_emoji(fr, "⭐", lay[4][0] + 62, ey - 58, 64 * pop(tt, t4))
+            draw_your_turn(fr, tt, t + 0.1, length)
+        tl.add(length, draw)
+
+    def tentake(self, it):
+        """Аравт шилжиж хасах: эхлээд a-аас нэгжийг нь хасаж арав болгоно, дараа нь үлдсэнийг аравтын хүрээнээс хасна.
+        13 − 5: арван гурваас гурвыг хасвал арав, дахиад хоёрыг хасна, арваас хоёрыг хасвал найм."""
+        tl, a, b = self.tl, it["a"], it["b"]
+        e, obj = it.get("emoji", "🍎"), it.get("obj", "")
+        k, c = a - 10, a - b          # k: аравтын хүрээнээс гадуурх нэгж
+        r = b - k                     # аравтын хүрээнээс хасах
+        cell, size = 92, 70
+        fx, fy = 400, 250
+        x0, y0, x1, y1 = fx - 2.5 * cell, fy - cell, fx + 2.5 * cell, fy + cell
+        slots = [(x0 + cell * (j % 5 + 0.5), y0 + cell * (j // 5 + 0.5)) for j in range(10)]
+        right = obj_grid(k, 960, fy, size, gap=0.45)
+        toks = [str(a), "−", str(b), "=", str(c)]
+        lay = self.expr_layout(toks, 96)
+        ey = 520
+        tl.sound(0.05, SFX_POP)
+        s1 = self.say(it.get("say1") or f"{cap(ATTR[a])} {obj} байна. {cap(ACC[b])} хасъя.")
+        t1 = 0.5
+        tl.sound(t1, s1)
+        t_ex = t1 + dur(s1) + 0.2
+        starts = [t_ex + i * 0.12 for i in range(5)]
+        for st in starts:
+            tl.sound(st, SFX_POP)
+        s2 = self.say(f"Эхлээд арав хүртэл хасъя. {cap(ABL[a])} {ACC[k]} хасвал арав.")
+        t2 = t_ex + 0.9
+        tl.sound(t2, s2)
+        t = t2 + dur(s2) + 0.3
+        gone_r = {}                   # баруун талын нэгж явах мөч
+        for j in range(k):
+            cl = self.num(a - 1 - j)
+            tl.sound(t, SFX_WHOOSH)
+            tl.sound(t + 0.35, cl)
+            gone_r[k - 1 - j] = (t, a - 1 - j)
+            t += 0.35 + dur(cl) + 0.3
+        t_ten = t
+        s3 = self.say(f"Дахиад {ACC[r]} хасна. Арваас {ACC[r]} хасвал {NOM[c]}.")
+        t3 = t + 0.1
+        tl.sound(t3, SFX_POP)
+        tl.sound(t3 + 0.2, s3)
+        t = t3 + 0.2 + dur(s3) + 0.3
+        gone_f = {}                   # аравтын хүрээнээс явах мөч
+        for j in range(r):
+            cl = self.num(9 - j)
+            tl.sound(t, SFX_WHOOSH)
+            tl.sound(t + 0.35, cl)
+            gone_f[9 - j] = (t, 9 - j)
+            t += 0.35 + dur(cl) + 0.3
+        t4 = t + 0.1
+        sen = self.say(expr_sentence(a, "−", b, c))
+        tl.sound(t4, SFX_DING)
+        tl.sound(t4 + 0.15, sen)
+        t = t4 + 0.15 + dur(sen)
+        length = t + 1.7 + self.extra
+
+        def leaving(fr, d, x, y, lt, n):
+            p = ease_in_out(clamp((tt_[0] - lt) / 0.9))
+            rr = size * 0.5
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=C_GHOST, width=5)
+            label(d, str(n), x, y - size * 0.62, 22)
+            if p < 1:
+                paste_emoji(fr, e, x + 600 * p ** 2, y - 240 * p, size * (1 - 0.3 * p))
+
+        tt_ = [0.0]
+
+        def draw(fr, d, tt):
+            tt_[0] = tt
+            sf = pop(tt, 0.05, 0.5)
+            if sf > 0.05:
+                d.rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], 18, fill=C_WHITE,
+                                    outline=C_OK if t_ten <= tt < t3 + 0.2 + dur(s3) else (255, 138, 60), width=6)
+                for j in range(1, 5):
+                    d.line([x0 + j * cell, y0, x0 + j * cell, y1], fill=(235, 214, 190), width=3)
+                d.line([x0, fy, x1, fy], fill=(235, 214, 190), width=3)
+            for j, (x, y) in enumerate(slots):
+                if j in gone_f and tt >= gone_f[j][0]:
+                    leaving(fr, d, x, y, *gone_f[j])
+                    continue
+                if tt >= t4 and j < c:
+                    d.ellipse([x - size * 0.6, y - size * 0.6, x + size * 0.6, y + size * 0.6], fill=(220, 245, 215))
+                paste_emoji(fr, e, x, y, size * pop(tt, t1 - 0.3 + j * 0.05))
+            for j, (x, y) in enumerate(right):
+                if j in gone_r and tt >= gone_r[j][0]:
+                    leaving(fr, d, x, y, *gone_r[j])
+                    continue
+                paste_emoji(fr, e, x, y, size * pop(tt, t1 + 0.3 + j * 0.06))
+            if tt >= t_ten:
+                draw_tile(d, "10", fx, y1 + 58, 96, 72, scale=pop(tt, t_ten), text_size=50, fill=C_OK)
+            if tt >= t_ex:
+                self.expr_tiles(d, toks, ey, tt, starts, size=96, hidden=4, ok=tt >= t4)
+            bx = lay[2][0]   # b-г k ба r болгож задлана
+            for dx, v, t0 in ((-58, k, t2 + 0.3), (58, r, t3)):
                 if tt >= t0:
                     s = pop(tt, t0)
                     d.line([bx, ey + 54, bx + dx * s, 618], fill=(150, 160, 185), width=4)

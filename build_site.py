@@ -135,6 +135,8 @@ def math_data(cfg, R, N):
                 ty = "expr"
             if ty == "tenfill":   # аравт шилжиж нэмэх: энгийн нэмэх бодлого
                 ty = "add"
+            if ty == "tentake":   # аравт шилжиж хасах: энгийн хасах бодлого
+                ty = "sub"
             kinds.add(ty if ty != "expr" else ("compare" if it["op"] in "<>=" else "sub" if it["op"] != "+" else "add"))
             for k in ("n", "a", "b", "to", "from"):
                 if isinstance(it.get(k), int):

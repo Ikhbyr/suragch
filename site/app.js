@@ -702,7 +702,7 @@
     const max = l.game.max;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const TITLE = { count: "Хэд байна?", add: "Нэмж бодоорой", sub: "Хасаж бодоорой", compare: "Тэмдгээ ол",
-                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", addx: "Арав болгоод нэм", missing: "Нуугдсан тоог ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
+                    split: "Хэд дутуу вэ?", mix: "Бодоод ол", addx: "Арав болгоод нэм", subx: "Арав болгоод хас", mixx: "Арваас давж бод", missing: "Нуугдсан тоог ол", ordinal: "Хэд дэх вэ?", line: "Аль тоо вэ?", neighbor: "Аль тоо алга вэ?" };
     let round = 0, score = 0, missed = false;
 
     function numOpts(ans, lo, hi) {
@@ -716,11 +716,17 @@
       let kind = l.game.kind;
       const big = max > 10;   // 20 хүртэл: арав ба хэд, аравт шилжихгүй
       if (kind === "mix") kind = big ? ["add", "sub"][rnd(0, 1)] : ["add", "sub", "compare"][rnd(0, 2)];
+      if (kind === "mixx") kind = ["addx", "subx"][rnd(0, 1)];
       const e = EMO[rnd(0, EMO.length - 1)];
       if (kind === "addx") {   // аравт шилжиж нэмэх: 8 + 5
         const a = rnd(2, 9), b = rnd(11 - a, 9), c = a + b;
         return { pic: `${objs(e, a, " f5")}<span class="op">+</span>${objs(e, b, " f5")}`,
                  q: tokHtml([String(a), "+", String(b), "=", String(c)], 4), ans: String(c), opts: numOpts(c, 10, 18) };
+      }
+      if (kind === "subx") {   // аравт шилжиж хасах: 13 − 5
+        const a = rnd(11, 18), b = rnd(a - 9, 9), c = a - b;
+        return { pic: objs(e, a, " f5"), q: tokHtml([String(a), "−", String(b), "=", String(c)], 4), ans: String(c),
+                 opts: numOpts(c, 1, 10), strike: b };
       }
       if (big && kind === "add") {
         const x = rnd(0, 8), a = 10 + x, b = rnd(1, 9 - x), c = a + b;

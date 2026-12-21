@@ -237,9 +237,11 @@ def lesson_rows():
     rows = []
     for p in glob.glob(os.path.join(ROOT, "lessons", "**", "*.json"), recursive=True):
         c = M.load_cfg(p)
+        if not (c.get("youtube_id") or c.get("facebook_id")):
+            continue   # бэлдэж буй, хараахан нийтлэгдээгүй
         if c.get("type") == "math":
             label = c["topic"]
-        elif c.get("topic") and not c.get("new_letters"):
+        elif c.get("topic") and (not c.get("new_letters") or c["new_letters"] in ("ь", "ъ", "щ")):
             label = c["topic"]
         else:
             nl = c.get("new_letters", "")

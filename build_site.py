@@ -330,8 +330,15 @@ def added_time(path):
     return int(out[-1]) if out else int(os.path.getmtime(path))
 
 
+def published(path):
+    with open(path, encoding="utf-8") as f:
+        cfg = json.load(f)
+    return bool(cfg.get("youtube_id") or cfg.get("facebook_id"))
+
+
 def main():
     paths = sorted(glob.glob(os.path.join(ROOT, "lessons", "**", "*.json"), recursive=True))
+    paths = [p for p in paths if published(p)]   # бэлдэж буй (YouTube, Facebook-т ороогүй) хичээлийг сайтад гаргахгүй
     lessons = [build_lesson(p) for p in paths]
     for d, p in zip(lessons, paths):   # "Шинэ хичээлүүд" жагсаалтад: нэмэгдсэн дараалал
         d["added"] = added_time(p)

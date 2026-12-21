@@ -1808,6 +1808,8 @@ def reading_youtube(cfg, chap):
     topic = cfg.get("topic") if not cfg.get("new_letters") else None
     if topic:
         title = f"Уншиж сурцгаая! {num}-р хичээл: {topic} | {grade}-р анги | {BRAND}"
+    if cfg.get("title_topic"):   # шинэ тэмдэг (ь, ъ) гэх мэт: «Ь үсэг» биш өөр гарчиг
+        title = f"Уншиж сурцгаая! {num}-р хичээл: {cfg['title_topic']} | {grade}-р анги | {BRAND}"
     if len(title) > 100:  # YouTube-ийн хязгаар: үсэг олон болоход зөвхөн шинэ үсгээ бичнэ
         title = f"Уншиж сурцгаая! {num}-р хичээл: шинэ үсэг {new.upper()} | {grade}-р анги | {BRAND}"
     desc = "\n".join([

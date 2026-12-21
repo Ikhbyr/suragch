@@ -5120,7 +5120,7 @@ window.LESSONS = [
    "=": "audio/8347b987d02ee978.mp3"
   },
   "poster": "img/1-math-hicheel_24.png",
-  "added": 1797408853
+  "added": 1797409039
  },
  {
   "id": "1-math-hicheel_25",
@@ -5335,7 +5335,7 @@ window.LESSONS = [
    "=": "audio/8347b987d02ee978.mp3"
   },
   "poster": "img/1-math-hicheel_25.png",
-  "added": 1797408931
+  "added": 1797409039
  },
  {
   "id": "hicheel_01",
@@ -12539,7 +12539,7 @@ window.LESSONS = [
   "title": "Уншиж сурцгаая!",
   "letters": "аэийымсрхоуөүвлнш",
   "new": "ш",
-  "youtube_id": "W6WU0aizduU",
+  "youtube_id": "9G9ny-xbB3c",
   "video": "",
   "topic": "",
   "glyph": "",
@@ -12610,7 +12610,7 @@ window.LESSONS = [
    },
    {
     "ch": "ш",
-    "a": "audio/d6e670b66a0fc6f6.mp3",
+    "a": "audio/895d6c412d81541f.mp3",
     "example": "шувуу",
     "emoji": "🐦",
     "ea": "audio/205490a0138c3f9e.mp3",
@@ -13013,7 +13013,7 @@ window.LESSONS = [
   "title": "Уншиж сурцгаая!",
   "letters": "аэийымсрхоуөүвлнш",
   "new": "",
-  "youtube_id": "GQjRuBJMG1Y",
+  "youtube_id": "xPK_J5xaYk8",
   "video": "",
   "topic": "В, Л, Н, Ш бататгал",
   "glyph": "в л н ш",
@@ -13044,7 +13044,7 @@ window.LESSONS = [
    },
    {
     "ch": "ш",
-    "a": "audio/a81107eaebd19f60.mp3",
+    "a": "audio/eddb6b75fc05a653.mp3",
     "example": "шувуу",
     "emoji": "🐦",
     "ea": "audio/205490a0138c3f9e.mp3",
@@ -13886,7 +13886,7 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_24.png",
-  "added": 1797408977
+  "added": 1797409039
  },
  {
   "id": "hicheel_25",
@@ -14360,6 +14360,6 @@ window.LESSONS = [
    }
   ],
   "poster": "img/hicheel_25.png",
-  "added": 1797409025
+  "added": 1797409039
  }
 ];

@@ -122,6 +122,10 @@ def spans(word, tok):
     return out
 
 
+# Ганцаар нь Chimege уншдаггүй эсвэл буруу уншдаг үсэг, тэмдэг: нэрээр нь хэлнэ
+SPOKEN_ALONE = {"щ": "Шчэ", "ь": "Зөөлний тэмдэг", "ъ": "Хатуугийн тэмдэг"}
+
+
 def listen_tokens(cfg):
     """Сонсоод олох хэсэгт тодруулах үсэг/хослол: "listen_tokens" эсвэл шинэ үсгүүд."""
     return cfg.get("listen_tokens") or list(cfg.get("new_letters", "").lower())
@@ -796,7 +800,8 @@ class Lesson:
         t = t_word + dur(aw) + 0.5
         steps = []
         for i in idx:
-            a = self.read(cap(word[i:ends[i]].lower()) + ".")
+            tok = word[i:ends[i]].lower()
+            a = self.read(SPOKEN_ALONE.get(tok, cap(tok)) + ".")
             tl.sound(t, SFX_POP)
             tl.sound(t + 0.1, a)
             steps.append(t)

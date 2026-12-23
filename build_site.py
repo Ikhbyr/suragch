@@ -242,7 +242,7 @@ def build_lesson(path):
     }
     for ch in cfg.get("letter_list") or letters:
         i = info.get(ch, {})
-        card = {"ch": ch, "a": N(i.get("say", f"{ch.upper()} үсэг."))}
+        card = {"ch": ch, "a": N(i.get("say") or letter_say(ch))}
         if i.get("tile"):
             card["tile"] = i["tile"]
         if i.get("example"):
@@ -328,6 +328,17 @@ def added_time(path):
                        capture_output=True, text=True, cwd=ROOT)
     out = r.stdout.split()
     return int(out[-1]) if out else int(os.path.getmtime(path))
+
+
+# Үсгийн нэр (usgiin_duudlaga.md): тухайн хичээлийн letter_info-д байхгүй, өмнө үзсэн үсгийн картад
+LETTER_NAMES = {"й": "Хагас и", "м": "Эм", "с": "Эс", "р": "Эр", "х": "Хэ", "в": "Вэ", "л": "Эл", "н": "Эн",
+                "г": "Гэ", "д": "Дэ", "т": "Тэ", "б": "Бэ", "ц": "Цэ", "ч": "Чэ", "з": "Зэ", "ж": "Жэ",
+                "п": "Пэ", "к": "Ка", "ф": "Фэ", "щ": "Шчэ"}
+SIGN_NAMES = {"ь": "Зөөлний тэмдэг.", "ъ": "Хатуугийн тэмдэг."}
+
+
+def letter_say(ch):
+    return SIGN_NAMES.get(ch) or f"{LETTER_NAMES.get(ch, ch.upper())} үсэг."
 
 
 def published(path):
